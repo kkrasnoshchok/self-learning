@@ -13,15 +13,9 @@ a desktop coding agent (Claude Desktop Code tab or Codex Desktop) is the tutor; 
 
 ## Quick start
 
-```bash
-python3 scripts/los.py validate                                   # check the repo
-python3 scripts/los.py new-program my-program --title "My Program" # scaffold (then author program.yaml)
-python3 scripts/los.py context my-program                          # what a fresh lesson receives
-make test                                                          # run the test suite
-```
+Open this folder in Codex Desktop or Claude Desktop Code and tell the tutor: “Onboard me to a new learning program about [goal].” Follow the approval steps before starting a lesson. The tutor runs the commands; you do not need to memorize them.
 
-Then open this folder in **Claude Desktop (Code tab)** or **Codex Desktop**, start a *new* conversation, and say
-`start a lesson on my-program` (Claude also has `/lesson my-program`). See [docs/claude.md](docs/claude.md) and [docs/codex.md](docs/codex.md).
+See [docs/quickstart.md](docs/quickstart.md) for setup, research, lessons, assessments, reviews, and recovery. For technical checks, run `python3 scripts/los.py validate --strict` and `make test`.
 
 ## Layout
 

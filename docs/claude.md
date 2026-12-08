@@ -14,9 +14,9 @@ No lesson is taught in either session.
 
 ## Every lesson
 1. Open a **new session** on this folder (do not continue the previous lesson's session).
-2. `/lesson my-program` (or "start a lesson on my-program"). Claude runs `los.py context` and proposes a focus.
+2. `/lesson my-program` (or "start a lesson on my-program"). The tutor checks lesson status, loads the lesson brief, and proposes a focus.
 3. Learn; Claude logs scored items with `los.py log`.
-4. `/close-lesson my-program 3` (or "close the lesson"). Claude writes `lessons/003-*.md`, runs `los.py close`, and reports validation.
+4. `/close-lesson my-program 3` (or "close the lesson"). The tutor completes the lesson through the lifecycle workflow and reports validation.
 5. End the session.
 
 ## Lesson lifecycle (Phase 5)
@@ -36,7 +36,7 @@ No lesson is taught in either session.
 `.claude/agents/` defines `curriculum-designer`, `researcher`, `examiner` (YAML frontmatter: `name`, `description`, `tools`).
 Claude delegates automatically from the descriptions, or ask: "have the examiner write a rubric-based item for <competency>".
 Subagents are read-only; Claude (the Tutor) logs and writes. Check them with `/agents`. Verified: file syntax and tests;
-live delegation in the desktop GUI was not exercised here.
+Phase 7 observed an examiner delegation in Claude Desktop; curriculum designer and researcher delegation remain untested there.
 
 ## Research and curriculum (Phase 4)
 After onboarding, use a **new conversation per stage** (protocol 07): research planning and review, source research, competency discovery, curriculum drafting and review, approval and activation. Begin each with `python3 scripts/los.py curriculum status <id>`. Web research only works if this app session actually has web tools; otherwise the Tutor records the limitation and tasks stay pending.

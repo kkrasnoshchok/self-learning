@@ -13,8 +13,8 @@ Auth: your ChatGPT/Codex subscription sign-in in the desktop app. Nothing in thi
 
 ## Every lesson
 1. Start a **new thread** (never continue an old lesson thread).
-2. Say: "Start a lesson on my-program." Codex runs `python3 scripts/los.py context my-program` and proceeds per the protocol.
-3. At the end say: "Close the lesson." Codex writes the lesson record and runs `python3 scripts/los.py close my-program --lesson N`.
+2. Say: "Start a lesson on my-program." The tutor checks lesson status and loads the lesson brief, then follows the protocol.
+3. At the end say: "Close the lesson." The tutor completes the lesson through the lifecycle workflow and checks validation.
 
 ## Lesson lifecycle (Phase 5)
 New thread, then "Start a lesson on my-program" (resumes an open lesson or recommends the next objective), "Pause the lesson", "Close the lesson". Prompt files: `lesson`, `pause-lesson`, `close-lesson`. See `docs/lessons.md`. Not exercised in Codex Desktop here.
@@ -35,7 +35,7 @@ Codex subagents are read-only by instruction only, so keep `assessments/*/privat
 `.codex/agents/*.toml` defines `curriculum_designer`, `researcher`, `examiner` (keys: `name`, `description`, `developer_instructions`).
 `.codex/config.toml` sets `[agents] max_concurrent_threads_per_session = 3`. Ask explicitly: "spawn the examiner to ...".
 Codex custom agents inherit the parent sandbox, so read-only behaviour is by instruction, not enforcement.
-Not verified: no Codex binary exists in the authoring environment, so delegation in Codex Desktop was never run.
+Phase 7 exercised the three native role types in Codex Desktop; automatic discovery of these project configuration files and workflow integration remain unverified.
 
 ## Research and curriculum (Phase 4)
 After onboarding, use a **new conversation per stage** (protocol 07): research planning and review, source research, competency discovery, curriculum drafting and review, approval and activation. Begin each with `python3 scripts/los.py curriculum status <id>`. Web research only works if this app session actually has web tools; otherwise the Tutor records the limitation and tasks stay pending.
