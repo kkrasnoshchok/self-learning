@@ -1,0 +1,84 @@
+schema_version: 1
+id: asm-005
+answer_key: "q1: 40001 (serialization_failure). q2: 40P01 (deadlock_detected). q3: line 9 (events.publish before COMMIT).\nq4 defects:\n- L11-17 retry scope: the loop retries only the UPDATE. After 40001/40P01 PostgreSQL has aborted the whole\n  transaction; every later statement fails with 25P02 (in_failed_sql_transaction) until ROLLBACK. except\n  Exception catches that too, so the loop spins forever (the hanging requests). Retry must restart the whole\n  transaction from BEGIN: INSERT, both UPDATEs, COMMIT.\n- L16 catches every exception (bugs, constraint violations, 25P02) instead of only SQLSTATE 40001/40P01.\n- No ROLLBACK on error; no attempt cap; fixed 0.1 s sleep with no exponential backoff or jitter.\n- L19 COMMIT is outside any retry, but under SERIALIZABLE a 40001 can be raised at COMMIT.\n- L9 Kafka publish and L18 push run before COMMIT: if the tx aborts, consumers and users see a transfer\n  that never existed; with a correct whole-tx retry they would also fire once per attempt (duplicates).\n- (Bonus, not required) opposite update order in A->B vs B->A transfers can deadlock; sorting ids reduces 40P01.\nq5 reference:\n  RETRYABLE = {\"40001\", \"40P01\"}\n  def transfer(conn, from_id, to_id, amount, max_attempts=5):\n      for attempt in range(1, max_attempts + 1):\n          try:\n              with conn.transaction():          # BEGIN; COMMIT on exit; ROLLBACK on exception\n                  conn.execute(\"SET TRANSACTION ISOLATION LEVEL SERIALIZABLE\")\n                  tid = conn.execute(\"INSERT INTO transfers (from_id, to_id, amount) VALUES (%s,%s,%s) RETURNING id\",\n                                     (from_id, to_id, amount)).fetchone()[0]\n                  for acc, delta in sorted([(from_id, -amount), (to_id, amount)]):\n                      conn.execute(\"UPDATE wallets SET balance = balance + %s WHERE id = %s\", (delta, acc))\n              break                              # committed\n          except psycopg.Error as e:\n              if e.sqlstate not in RETRYABLE or attempt == max_attempts:\n                  raise\n              time.sleep(random.uniform(0, 0.05 * 2 ** attempt))\n      events.publish(\"transfer.created\", {\"id\": tid, \"amount\": amount})\n      push.notify(to_id, f\"You received {amount}\")\n      return tid\n  Equivalent: explicit BEGIN/COMMIT with ROLLBACK in except; or an outbox row INSERTed inside the tx and a\n  relay that publishes after commit (preferred for Kafka). Consumers should be idempotent by transfer id.\nq6: the loop goes OUTSIDE the with-block, so each attempt gets a new Session/transaction:\n  for attempt in range(1, N+1):\n      try:\n          with Session(engine) as session, session.begin(): ...work...\n          break\n      except DBAPIError as e:   # OperationalError is a subclass\n          code = getattr(e.orig, \"sqlstate\", None) or getattr(e.orig, \"pgcode\", None)\n          if code not in (\"40001\", \"40P01\") or attempt == N: raise\n          backoff()\n  side effects after the loop. Isolation via engine/connection execution_options(isolation_level=\"SERIALIZABLE\").\n"
+criteria:
+  - id: c1-sqlstate-serialization
+    kind: objective
+    weight: 1
+    description: Gives SQLSTATE 40001 for a serialization failure.
+    item: q1-sqlstate-serialization
+    check:
+      type: regex
+      pattern: "[^0-9]*40001[^0-9]*"
+  - id: c2-sqlstate-deadlock
+    kind: objective
+    weight: 1
+    description: Gives SQLSTATE 40P01 for a detected deadlock.
+    item: q2-sqlstate-deadlock
+    check:
+      type: regex
+      pattern: "[^0-9]*40P01[^0-9]*"
+  - id: c3-side-effect-line
+    kind: objective
+    weight: 1
+    description: Identifies line 9 (Kafka publish) as the first external side effect before COMMIT.
+    item: q3-side-effect-line
+    check:
+      type: number
+      value: 9
+      tolerance: 0
+  - id: c4-retry-scope
+    kind: judged
+    weight: 2
+    description: "q4: explains that the retry loop wraps a single statement, that PostgreSQL aborts the whole transaction on 40001/40P01 so later statements fail until ROLLBACK, and that the unit of retry must be the whole transaction."
+    full: "States that after the first failure the transaction is aborted (25P02 / 'current transaction is aborted'), so retrying line 13 can never succeed and the loop spins forever; the fix is to roll back and rerun the whole transaction from BEGIN."
+    partial: "Says the retry should cover the whole transaction, but does not explain why retrying the statement fails (aborted tx) or what happens at runtime (endless loop); or explains the endless loop but not the right retry scope."
+    zero: "Treats retrying the single UPDATE as fine, or only suggests adding a cap or backoff to the inner loop."
+  - id: c5-error-filter
+    kind: judged
+    weight: 1.5
+    description: "q4/q5: flags `except Exception` (L16) and retries only on SQLSTATE 40001/40P01, re-raising every other error."
+    full: Names the broad catch as a defect and the corrected code checks the SQLSTATE (or psycopg SerializationFailure/DeadlockDetected) and re-raises everything else.
+    partial: "Flags the broad catch but the fix filters vaguely (e.g. any OperationalError/DBError), or filters correctly without naming the defect."
+    zero: "Keeps retrying on any exception, or retries on non-transient errors such as unique violations."
+  - id: c6-rollback-cap-backoff
+    kind: judged
+    weight: 1.5
+    description: "q4/q5: ROLLBACK before retrying, a bounded number of attempts, backoff (ideally with jitter), and COMMIT inside the retried block because 40001 can surface at COMMIT."
+    full: "Covers rollback, an attempt cap that re-raises at the end, and growing/jittered backoff, and puts COMMIT (or the transaction context exit) inside the try."
+    partial: "Covers two or three of: rollback, cap, backoff, COMMIT inside the retry."
+    zero: "Covers at most one of them; e.g. unbounded loop or no rollback."
+  - id: c7-side-effects
+    kind: judged
+    weight: 2
+    description: "q4/q5: identifies that the Kafka publish (L9) and push (L18) run before COMMIT, explains the consequence, and moves them after a successful commit or into an outbox."
+    full: "Both calls named; explains phantom events/pushes for transfers that rolled back and duplicates per retry attempt; fix runs them once after commit (or via an outbox/idempotent consumer)."
+    partial: "Moves side effects after commit but names only one of them, or does not explain the consequence; or names both but the fix still runs them inside the retried block."
+    zero: Side effects stay before COMMIT or inside the retried transaction body.
+  - id: c8-corrected-code
+    kind: judged
+    weight: 3
+    description: "q5: corrected psycopg plain-SQL version is coherent: whole-transaction retry loop, SERIALIZABLE (or equivalent) set as the first statement, correct error filter, rollback, cap, backoff, side effects after commit, returns the id."
+    full: "Code would work: every element above present, with at most cosmetic slips."
+    partial: "Right structure (loop around the whole tx, side effects after commit) but one or two substantive gaps, e.g. no cap, no rollback, broad catch, or COMMIT outside the try."
+    zero: "No code, or the retry still wraps single statements, or side effects remain before commit."
+  - id: c9-orm-retry
+    kind: judged
+    weight: 1.5
+    description: "q6: in SQLAlchemy the retry loop wraps the whole `with Session(...) as session, session.begin():` block (new transaction per attempt), and the except clause inspects the driver SQLSTATE (e.orig.sqlstate or pgcode) for 40001/40P01."
+    full: "Loop outside the with-block, catches DBAPIError/OperationalError and checks e.orig's SQLSTATE for 40001/40P01, re-raises others or after the cap."
+    partial: "Loop placement correct but the error test is vague (catches all OperationalError), or the error test is right but the loop sits inside the session block."
+    zero: "Assumes SQLAlchemy retries automatically, or retries inside the open transaction, or no answer."
+misconception_signals:
+  - text: Believes a statement can be retried inside the same transaction after a serialization failure or deadlock
+    signal: "Keeps the retry around a single execute, or only adds a cap or backoff to the inner loop in q4/q5."
+  - text: Believes any database exception is safe to retry
+    signal: "Keeps `except Exception`, or retries on IntegrityError / unique violation 23505 / 25P02."
+  - text: Believes side effects before COMMIT are fine if the transaction usually succeeds
+    signal: Leaves events.publish or push.notify inside the retried block or before COMMIT.
+  - text: "Believes serialization failures are raised only by DML statements, never at COMMIT"
+    signal: COMMIT stays outside the try/retry in the rewrite.
+  - text: Confuses the SQLSTATE codes for serialization failure and deadlock
+    signal: "Swaps 40001 and 40P01, or gives 55P03 (lock_not_available) / 40000 / 23505."
+  - text: Believes the ORM or driver retries serialization failures automatically
+    signal: "q6 has no explicit loop, or relies on session.rollback() / pool_pre_ping alone."

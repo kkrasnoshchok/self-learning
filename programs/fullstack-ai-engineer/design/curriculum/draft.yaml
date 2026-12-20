@@ -1,0 +1,1711 @@
+schema_version: 1
+id: fullstack-ai-engineer
+status: approved
+revision: 2
+created: 2026-12-02
+basis:
+  onboarding_revision: 4
+  plan_revision: 4
+  competencies_revision: 1
+personalization:
+  decisions:
+    - competency: sql-querying
+      disposition: study
+      rationale: "Could not write a join + aggregate + date filter; foundation for schema, indexing, transactions, caching and RAG."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 0 (SQL top-5 users): no JOIN, GROUP BY or SUM"
+        - kind: self_reported
+          ref: "Rarely writes SQL by hand; uses Prisma"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: relational-schema-design
+      disposition: study
+      rationale: "Uses Postgres only through Prisma; schema design by hand is a known gap and a prerequisite for indexing and migrations."
+      evidence:
+        - kind: self_reported
+          ref: "Postgres via Prisma ORM; hand-written SQL rarely"
+        - kind: diagnostic
+          ref: Diagnostic 0 shows no hand-written relational modelling or SQL
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: http-api-design
+      disposition: verify
+      rationale: "Has built Express/NestJS/Next.js APIs, so test resource modelling, problem+json errors and validation first and study only the gaps."
+      evidence:
+        - kind: self_reported
+          ref: "Backend: Next.js API routes, Node, Express, NestJS"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: backend-testing
+      disposition: study
+      rationale: "No reported backend testing practice; the project CI gate needs integration tests against real dependencies."
+      evidence:
+        - kind: self_reported
+          ref: "Known gap: backend depth"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: indexing-query-plans
+      disposition: study
+      rationale: Did not know what an index is.
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 1 (index on email, 10M rows): did not know what an index is"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: transactions-concurrency
+      disposition: study
+      rationale: "Named lost update and isolation levels but not row locks, atomic UPDATE or optimistic locking: concept present, fixes missing."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 2 (concurrent debits): partial"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: schema-migrations
+      disposition: study
+      rationale: Production schema change is needed for every portfolio project and is not covered by Prisma-only experience.
+      evidence:
+        - kind: self_reported
+          ref: Postgres via Prisma ORM
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: authn-authz
+      disposition: study
+      rationale: "Every product needs auth; object-level authorization and token/session trade-offs are not evidenced."
+      evidence:
+        - kind: self_reported
+          ref: "Known gap: backend depth"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+        - kind: domain_research
+          ref: bk-owasp-api-top10-2023
+    - competency: app-security-baseline
+      disposition: study
+      rationale: "Security baseline (OWASP Top 10, secrets, supply chain, GDPR) is expected of a solo builder and a senior engineer."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+        - kind: domain_research
+          ref: sd-owasp-top10-2025
+    - competency: api-robustness
+      disposition: study
+      rationale: "Idempotency, cursor pagination and backward-compatible evolution matter for mobile clients that retry and update slowly."
+      evidence:
+        - kind: self_reported
+          ref: "Known gap: backend depth"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: architecture-fundamentals
+      disposition: study
+      rationale: "Did not identify statelessness or the shared-session problem behind a load balancer; no backend async concept."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 5 (3 instances, in-memory sessions): missed statelessness"
+        - kind: diagnostic
+          ref: "Diagnostic 4: answered async work only from the client side"
+    - competency: containers-config
+      disposition: study
+      rationale: "Basic Docker understanding only; every portfolio project ships as a container with env-based config."
+      evidence:
+        - kind: self_reported
+          ref: "Docker and CI/CD: basic understanding"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: ci-cd
+      disposition: study
+      rationale: "Has set up CI/CD before, but the projects need a pipeline with tests, a k6 gate and keyless (OIDC) deploys; taught inside the P1 ship module."
+      evidence:
+        - kind: self_reported
+          ref: Has set up CI/CD before
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: cloud-deployment
+      disposition: study
+      rationale: "No AWS/GCP experience; each portfolio project must be deployed."
+      evidence:
+        - kind: self_reported
+          ref: "Cloud (AWS/GCP): none"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: observability
+      disposition: study
+      rationale: "Confused traces with error logs; success criteria require logging/metrics in every project, so it moves into P1."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 6 (intermittent slowness): partial, traces confused with error logs"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: performance-load-testing
+      disposition: study
+      rationale: "Each project needs a load test with a numeric p95 target; no prior evidence."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+        - kind: domain_research
+          ref: fe-measurable-targets-hyp
+    - competency: caching
+      disposition: study
+      rationale: Did not know cache invalidation strategies.
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 3 (stale profile in Redis): no invalidation strategy"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: resilience-patterns
+      disposition: study
+      rationale: "Timeouts, retries with jitter, rate limiting and load shedding are core senior topics and not evidenced."
+      evidence:
+        - kind: self_reported
+          ref: "Known gap: holistic end-to-end system understanding"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: slo-alerting
+      disposition: study
+      rationale: "Turns project metrics into SLOs and burn-rate alerts; needed to operate a solo product."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+        - kind: domain_research
+          ref: ob-sre-workbook-slo-alerting
+    - competency: async-processing
+      disposition: study
+      rationale: Answered background work from the client side with no queue or worker concept.
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 4 (email + 5 s avatar job): no backend queue/worker"
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: realtime-delivery
+      disposition: study
+      rationale: "Web and mobile products often need live updates; choosing SSE vs WebSocket is not evidenced."
+      evidence:
+        - kind: self_reported
+          ref: Has built chat features (client side)
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: mobile-backend-concerns
+      disposition: study
+      rationale: "Strong React Native client experience, but offline sync and push from the backend side are not evidenced."
+      evidence:
+        - kind: self_reported
+          ref: 5 years React Native (client side)
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: product-analytics
+      disposition: study
+      rationale: "Spec outcome includes product analytics; needed to judge a solo product."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: data-store-selection
+      disposition: study
+      rationale: Needed to justify Postgres vs other stores in design interviews and is a prerequisite of distributed data.
+      evidence:
+        - kind: self_reported
+          ref: Light Firebase/Supabase use only
+        - kind: goal
+          ref: "Approved spec: senior full-stack interviews, 5 portfolio projects with backend, DB, logs/metrics, CI/CD and a numeric load test"
+    - competency: distributed-data
+      disposition: study
+      rationale: "Replication, partitioning and consistency are standard senior system-design material; taught as reading plus small exercises, not Raft labs."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+        - kind: domain_research
+          ref: "fe-sequence-and-deprioritize; fe-five-project-sequence"
+    - competency: system-design-interview
+      disposition: study
+      rationale: "Explicit goal; requires a method plus the scaling topics above."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+        - kind: domain_research
+          ref: sd-sd-rubric
+    - competency: senior-frontend-depth
+      disposition: verify
+      rationale: "Diagnostic 7 was solid except for profiling tools; verify profiling, effects and accessibility with one short assessment and only fill gaps."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 7 (RN 2000-item list): solid, no profiling tools named"
+        - kind: self_reported
+          ref: "5 years React/RN/Next.js, strong"
+    - competency: client-system-design
+      disposition: study
+      rationale: "Frontend/mobile system design rounds are common for full-stack roles; not evidenced."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+    - competency: coding-interview
+      disposition: study
+      rationale: "Algorithmic coding round is part of the target loop; no evidence either way."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+        - kind: domain_research
+          ref: iv-dsa-core-patterns
+    - competency: practical-coding
+      disposition: study
+      rationale: Practical and AI-assisted coding rounds are spreading in product-engineering and FDE loops.
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+        - kind: domain_research
+          ref: iv-ai-enabled-coding-round
+    - competency: behavioral-interview
+      disposition: study
+      rationale: "Senior loops include behavioral rounds; a story bank from the portfolio projects is cheap to build."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: pass all stages of a senior full-stack interview loop (coding, system design, behavioral), later an applied-AI loop"
+    - competency: llm-integration
+      disposition: verify
+      rationale: "Has called LLM APIs and built chat features; verify prompting and structured output, then study gaps."
+      evidence:
+        - kind: self_reported
+          ref: Has called LLM APIs and built chat features
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+    - competency: ai-evaluation
+      disposition: study
+      rationale: "Knows the golden-dataset idea but no metrics or graders; the AI success criterion depends on measured quality."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 9 (prompt versions): core idea right, no metrics or graders"
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+    - competency: retrieval-rag
+      disposition: study
+      rationale: "Knew the idea but not why (context limits, cost, latency); no RAG built."
+      evidence:
+        - kind: diagnostic
+          ref: "Diagnostic 8 (RAG): partial"
+        - kind: self_reported
+          ref: "No RAG, no agents"
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+    - competency: agents-tool-use
+      disposition: study
+      rationale: "No agents built; target applied-AI and FDE roles expect tool use and bounded agents."
+      evidence:
+        - kind: self_reported
+          ref: "No RAG, no agents"
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+    - competency: llm-app-security
+      disposition: study
+      rationale: Prompt injection and output handling are required for any shipped LLM feature.
+      evidence:
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+        - kind: domain_research
+          ref: ob-owasp-llm-top10
+    - competency: ai-production-quality
+      disposition: study
+      rationale: "Directly encodes the success criterion: evals plus measured frontend and backend metrics."
+      evidence:
+        - kind: goal
+          ref: "Approved spec: applied-AI layer; at least one AI project with LLM evals plus measured frontend/backend metrics"
+    - competency: infrastructure-as-code
+      disposition: deprioritize
+      rationale: "Supplementary in the map; the goal (ship solo on a managed platform) is met with Cloud Run/ECS consoles or CLIs. Revisit if a job target demands Terraform."
+      evidence:
+        - kind: goal
+          ref: "Approved spec targets building and operating products solo; IaC is not in the success criteria"
+        - kind: domain_research
+          ref: "fe-sequence-and-deprioritize; fe-five-project-sequence"
+  sequence:
+    - sql-querying
+    - relational-schema-design
+    - http-api-design
+    - backend-testing
+    - indexing-query-plans
+    - transactions-concurrency
+    - schema-migrations
+    - authn-authz
+    - app-security-baseline
+    - api-robustness
+    - architecture-fundamentals
+    - containers-config
+    - ci-cd
+    - cloud-deployment
+    - observability
+    - performance-load-testing
+    - caching
+    - resilience-patterns
+    - slo-alerting
+    - async-processing
+    - realtime-delivery
+    - mobile-backend-concerns
+    - product-analytics
+    - data-store-selection
+    - distributed-data
+    - system-design-interview
+    - senior-frontend-depth
+    - client-system-design
+    - coding-interview
+    - practical-coding
+    - behavioral-interview
+    - llm-integration
+    - ai-evaluation
+    - retrieval-rag
+    - agents-tool-use
+    - llm-app-security
+    - ai-production-quality
+modules:
+  - id: m01-sql
+    title: Hand-written SQL
+    competencies:
+      - sql-querying
+    objectives:
+      - "sql-querying:joins-aggregates"
+      - "sql-querying:ctes-windows"
+      - "sql-querying:null-semantics"
+    prerequisites: []
+    resources:
+      - source: bk-pg-tutorial
+        use: primary
+        note: "Chapters 2-3: queries, joins, aggregates, window functions"
+      - source: bk-cmu-15445-f25
+        use: supplementary
+        note: "SQL lecture only; skip the C++ projects"
+    exercises:
+      - id: x-sql-diag-redo
+        title: "Rewrite onboarding diagnostic 0 (top-5 users by order total, last 30 days) in psql on a seeded schema"
+        objectives:
+          - "sql-querying:joins-aggregates"
+        est_hours: 2
+      - id: x-sql-set
+        title: "15 graded queries on a seeded orders/users dataset: joins, GROUP BY/HAVING, CTEs, ROW_NUMBER/RANK windows"
+        objectives:
+          - "sql-querying:joins-aggregates"
+          - "sql-querying:ctes-windows"
+        est_hours: 4
+      - id: x-sql-null
+        title: "Predict then run 8 NULL edge cases (NOT IN with NULLs, COUNT(*) vs COUNT(col), outer-join filters)"
+        objectives:
+          - "sql-querying:null-semantics"
+        est_hours: 1.5
+    assessments:
+      - id: a-sql
+        title: "Timed independent SQL test: 5 queries without ORM or AI help"
+        objectives:
+          - "sql-querying:joins-aggregates"
+          - "sql-querying:ctes-windows"
+          - "sql-querying:null-semantics"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Writes 4 of 5 independent test queries correctly without help
+      - Explains each NULL edge case before running it
+    est_hours: 10
+  - id: m02-schema
+    title: Relational schema for your product
+    competencies:
+      - relational-schema-design
+    objectives:
+      - "relational-schema-design:keys-constraints"
+      - "relational-schema-design:normalization"
+    prerequisites:
+      - m01-sql
+    resources:
+      - source: bk-pg-constraints
+        use: primary
+      - source: bk-pg-tutorial
+        use: supplementary
+    exercises:
+      - id: x-schema-own
+        title: "Hand-write DDL for the learner's product idea (P1 domain): keys, FKs, CHECK/UNIQUE, ON DELETE choices, written rationale"
+        objectives:
+          - "relational-schema-design:keys-constraints"
+          - "relational-schema-design:normalization"
+        est_hours: 4
+      - id: x-schema-break
+        title: "Try to insert 6 invalid rows and show the database, not the app, rejects them"
+        objectives:
+          - "relational-schema-design:keys-constraints"
+        est_hours: 1
+    assessments:
+      - id: a-schema
+        title: "Review an unseen denormalized schema: find anomalies and propose a fix"
+        objectives:
+          - "relational-schema-design:keys-constraints"
+          - "relational-schema-design:normalization"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - P1 schema committed as plain SQL with every constraint justified
+      - Independent review finds the planted anomalies
+    est_hours: 8
+  - id: m03-p1-api
+    title: "P1: typed REST API with integration tests"
+    competencies:
+      - http-api-design
+      - backend-testing
+    objectives:
+      - "http-api-design:resource-model"
+      - "http-api-design:error-contract"
+      - "http-api-design:validation"
+      - "backend-testing:pyramid"
+      - "backend-testing:integration-real-deps"
+      - "backend-testing:contract-tests"
+    prerequisites:
+      - m02-schema
+    resources:
+      - source: bk-zalando-api-guidelines
+        use: primary
+      - source: bk-rfc9457
+        use: primary
+      - source: bk-google-aip
+        use: supplementary
+      - source: bk-fowler-test-pyramid
+        use: primary
+      - source: bk-testcontainers
+        use: primary
+      - source: bk-pact-docs
+        use: supplementary
+      - source: fe-roadmapsh-backend-projects
+        use: supplementary
+        note: "Brief ideas if the learner's own product idea does not fit"
+    exercises:
+      - id: x-api-endpoints
+        title: "Design the P1 endpoint list against Zalando guidelines; implement CRUD with schema validation and problem+json errors"
+        objectives:
+          - "http-api-design:resource-model"
+          - "http-api-design:error-contract"
+          - "http-api-design:validation"
+        est_hours: 6
+      - id: x-api-tests
+        title: "Integration tests against real Postgres via Testcontainers; one consumer contract test for the RN/web client"
+        objectives:
+          - "backend-testing:pyramid"
+          - "backend-testing:integration-real-deps"
+          - "backend-testing:contract-tests"
+        est_hours: 6
+    assessments:
+      - id: a-api-diag
+        title: "Diagnostic: design endpoints and error bodies for an unseen feature (verifies existing API skill)"
+        objectives:
+          - "http-api-design:resource-model"
+          - "http-api-design:error-contract"
+          - "http-api-design:validation"
+        purpose: diagnostic
+        independent: true
+        est_hours: 1
+      - id: a-testing
+        title: Choose test levels for 6 scenarios and write one failing-then-passing integration test unaided
+        objectives:
+          - "backend-testing:pyramid"
+          - "backend-testing:integration-real-deps"
+          - "backend-testing:contract-tests"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - P1 API runs locally against Postgres with validation and problem+json errors
+      - Integration suite green against a real database
+      - Gaps found by the diagnostic are fixed or added as follow-up exercises
+    est_hours: 16
+  - id: m04-indexing
+    title: Indexes and query plans
+    competencies:
+      - indexing-query-plans
+    objectives:
+      - "indexing-query-plans:index-mechanics"
+      - "indexing-query-plans:index-design"
+      - "indexing-query-plans:read-plans"
+    prerequisites:
+      - m03-p1-api
+    resources:
+      - source: bk-use-the-index-luke
+        use: primary
+      - source: bk-pg-indexes
+        use: primary
+      - source: bk-pg-explain
+        use: primary
+    exercises:
+      - id: x-idx-seed
+        title: "Seed P1 with 1M+ rows; capture EXPLAIN ANALYZE before/after for 4 slow queries (equality, composite, range+sort, partial)"
+        objectives:
+          - "indexing-query-plans:index-design"
+          - "indexing-query-plans:read-plans"
+        est_hours: 4
+      - id: x-idx-cost
+        title: "Measure write cost and size of each added index; write up the trade-off"
+        objectives:
+          - "indexing-query-plans:index-mechanics"
+        est_hours: 1.5
+    assessments:
+      - id: a-idx
+        title: "Read 3 unseen plans and propose indexes; redo diagnostic 1 explanation"
+        objectives:
+          - "indexing-query-plans:index-mechanics"
+          - "indexing-query-plans:index-design"
+          - "indexing-query-plans:read-plans"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Before/after plans and timings recorded in the P1 README
+      - Explains B-tree lookup and write cost unaided
+    est_hours: 9
+  - id: m05-transactions
+    title: "Transactions, locking and migrations"
+    competencies:
+      - transactions-concurrency
+      - schema-migrations
+    objectives:
+      - "transactions-concurrency:anomalies"
+      - "transactions-concurrency:fix-races"
+      - "transactions-concurrency:deadlocks-retries"
+      - "schema-migrations:versioned-migrations"
+      - "schema-migrations:zero-downtime"
+    prerequisites:
+      - m04-indexing
+    resources:
+      - source: bk-pg-mvcc-intro
+        use: primary
+      - source: bk-pg-isolation
+        use: primary
+      - source: bk-pg-explicit-locking
+        use: primary
+      - source: bk-fowler-evodb
+        use: primary
+    exercises:
+      - id: x-tx-race
+        title: "Reproduce a lost update with two concurrent requests in P1, then fix it three ways (atomic UPDATE, SELECT FOR UPDATE, version column) with a concurrency test"
+        objectives:
+          - "transactions-concurrency:anomalies"
+          - "transactions-concurrency:fix-races"
+        est_hours: 4
+      - id: x-tx-retry
+        title: Force a deadlock or serialization failure and add bounded retry
+        objectives:
+          - "transactions-concurrency:deadlocks-retries"
+        est_hours: 1.5
+      - id: x-mig
+        title: "Move P1 to versioned migrations; perform an expand/contract column rename with the app running"
+        objectives:
+          - "schema-migrations:versioned-migrations"
+          - "schema-migrations:zero-downtime"
+        est_hours: 3
+    assessments:
+      - id: a-tx
+        title: "Unseen concurrency scenario: name the anomaly, pick a fix, justify isolation level; plan a zero-downtime migration"
+        objectives:
+          - "transactions-concurrency:anomalies"
+          - "transactions-concurrency:fix-races"
+          - "transactions-concurrency:deadlocks-retries"
+          - "schema-migrations:zero-downtime"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Concurrency test fails before and passes after each fix
+      - Rename shipped with no failed requests during a running load
+    est_hours: 12
+  - id: m06-auth-security
+    title: Auth and security baseline
+    competencies:
+      - authn-authz
+      - app-security-baseline
+    objectives:
+      - "authn-authz:sessions-tokens"
+      - "authn-authz:object-authz"
+      - "authn-authz:credential-baseline"
+      - "app-security-baseline:top10"
+      - "app-security-baseline:secrets-deps"
+      - "app-security-baseline:privacy"
+    prerequisites:
+      - m05-transactions
+    resources:
+      - source: sd-owasp-cs-authentication
+        use: primary
+      - source: sd-owasp-cs-session
+        use: primary
+      - source: sd-owasp-cs-authorization
+        use: primary
+      - source: bk-owasp-api-top10-2023
+        use: primary
+      - source: bk-rfc9700-oauth-bcp
+        use: supplementary
+      - source: sd-owasp-top10-2025
+        use: primary
+      - source: sd-owasp-cs-secrets
+        use: primary
+      - source: sd-github-secret-scanning
+        use: supplementary
+      - source: sd-gdpr-eu-checklist
+        use: supplementary
+    exercises:
+      - id: x-auth
+        title: "Add auth to P1 (sessions for web, tokens for RN) with object-level authorization tests proving user A cannot read user B's data"
+        objectives:
+          - "authn-authz:sessions-tokens"
+          - "authn-authz:object-authz"
+          - "authn-authz:credential-baseline"
+        est_hours: 5
+      - id: x-sec
+        title: "Run a Top-10 self-review of P1, enable dependency and secret scanning, write a data-retention and deletion note"
+        objectives:
+          - "app-security-baseline:top10"
+          - "app-security-baseline:secrets-deps"
+          - "app-security-baseline:privacy"
+        est_hours: 3
+    assessments:
+      - id: a-auth-sec
+        title: "Find the vulnerabilities in an unseen small API (BOLA, mass assignment, leaked secret, weak session)"
+        objectives:
+          - "authn-authz:object-authz"
+          - "authn-authz:sessions-tokens"
+          - "app-security-baseline:top10"
+          - "app-security-baseline:secrets-deps"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Authorization tests in CI
+      - Scanners enabled with no open high findings
+      - Independent review finds at least 3 of 4 planted issues
+    est_hours: 12
+  - id: m07-api-robustness
+    title: "Idempotency, pagination, evolution"
+    competencies:
+      - api-robustness
+    objectives:
+      - "api-robustness:idempotency"
+      - "api-robustness:pagination"
+      - "api-robustness:evolution"
+    prerequisites:
+      - m03-p1-api
+    resources:
+      - source: bk-stripe-idempotency
+        use: primary
+      - source: bk-zalando-api-guidelines
+        use: primary
+      - source: bk-ms-azure-api-guidelines
+        use: supplementary
+    exercises:
+      - id: x-idem
+        title: "Idempotency keys on P1's create endpoint, with a retry test proving one effect"
+        objectives:
+          - "api-robustness:idempotency"
+        est_hours: 2.5
+      - id: x-page
+        title: "Cursor pagination with a stable sort; one additive and one breaking change handled for an old mobile client"
+        objectives:
+          - "api-robustness:pagination"
+          - "api-robustness:evolution"
+        est_hours: 3
+    assessments:
+      - id: a-robust
+        title: "Unseen API review: spot retry, pagination and compatibility hazards"
+        objectives:
+          - "api-robustness:idempotency"
+          - "api-robustness:pagination"
+          - "api-robustness:evolution"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Retry test proves exactly one effect
+      - Explains why offset pagination breaks under concurrent inserts
+    est_hours: 8
+  - id: m08-architecture-containers
+    title: Stateless services and containers
+    competencies:
+      - architecture-fundamentals
+      - containers-config
+    objectives:
+      - "architecture-fundamentals:stateless"
+      - "architecture-fundamentals:monolith-vs-services"
+      - "architecture-fundamentals:sync-async"
+      - "containers-config:images"
+      - "containers-config:config"
+    prerequisites:
+      - m06-auth-security
+      - m07-api-robustness
+    resources:
+      - source: bk-twelve-factor
+        use: primary
+      - source: bk-fowler-monolith-first
+        use: primary
+      - source: bk-azure-arch-styles
+        use: supplementary
+      - source: ob-docker-what-is-container
+        use: primary
+      - source: ob-12factor-config
+        use: primary
+    exercises:
+      - id: x-stateless
+        title: "Run 3 P1 instances behind a local proxy; move sessions to a shared store and prove any instance can serve any request"
+        objectives:
+          - "architecture-fundamentals:stateless"
+        est_hours: 2.5
+      - id: x-docker
+        title: "Multi-stage Dockerfile and Compose for P1 + Postgres; all config from env, no secrets in the image"
+        objectives:
+          - "containers-config:images"
+          - "containers-config:config"
+        est_hours: 3
+      - id: x-adr
+        title: "Write an ADR: modular monolith vs services, and which P1 work should go async"
+        objectives:
+          - "architecture-fundamentals:monolith-vs-services"
+          - "architecture-fundamentals:sync-async"
+        est_hours: 1.5
+    assessments:
+      - id: a-arch
+        title: Redo diagnostic 5 plus an unseen sync-vs-async decision
+        objectives:
+          - "architecture-fundamentals:stateless"
+          - "architecture-fundamentals:monolith-vs-services"
+          - "architecture-fundamentals:sync-async"
+          - "containers-config:config"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Same image runs in dev and prod with only env changes
+      - Kill any one instance with no user-visible session loss
+    est_hours: 10
+  - id: m09-ci-cloud
+    title: CI/CD and cloud deployment
+    competencies:
+      - ci-cd
+      - cloud-deployment
+    objectives:
+      - "ci-cd:pipeline"
+      - "ci-cd:oidc"
+      - "cloud-deployment:deploy"
+      - "cloud-deployment:platform-choice"
+      - "cloud-deployment:well-architected"
+    prerequisites:
+      - m08-architecture-containers
+    resources:
+      - source: ob-gh-actions-understand
+        use: primary
+      - source: ob-gh-actions-oidc
+        use: primary
+      - source: ob-gh-actions-secrets
+        use: supplementary
+      - source: ob-gcp-cloud-run-overview
+        use: primary
+      - source: ob-aws-ecs-fargate
+        use: supplementary
+      - source: ob-aws-well-architected
+        use: supplementary
+    exercises:
+      - id: x-ci
+        title: "GitHub Actions: lint, tests with Postgres, image build; deploy via OIDC with no long-lived cloud keys"
+        objectives:
+          - "ci-cd:pipeline"
+          - "ci-cd:oidc"
+        est_hours: 4
+      - id: x-deploy
+        title: "Deploy P1 to Cloud Run (or ECS Fargate) with managed Postgres; write a platform-choice note and a 6-pillar self-review"
+        objectives:
+          - "cloud-deployment:deploy"
+          - "cloud-deployment:platform-choice"
+          - "cloud-deployment:well-architected"
+        est_hours: 5
+    assessments:
+      - id: a-ci-cloud
+        title: "Unseen scenario: design a pipeline and pick a platform for a given product and budget"
+        objectives:
+          - "ci-cd:pipeline"
+          - "ci-cd:oidc"
+          - "cloud-deployment:platform-choice"
+          - "cloud-deployment:well-architected"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - P1 deploys from main on green CI with no stored cloud keys
+      - Public URL serves P1
+    est_hours: 12
+  - id: m10-observability
+    title: "Logs, metrics and traces"
+    competencies:
+      - observability
+    objectives:
+      - "observability:signals"
+      - "observability:instrument"
+      - "observability:golden-signals"
+    prerequisites:
+      - m09-ci-cloud
+    resources:
+      - source: ob-otel-signals
+        use: primary
+      - source: ob-otel-logs
+        use: primary
+      - source: ob-otel-metrics
+        use: primary
+      - source: ob-otel-context-propagation
+        use: primary
+      - source: ob-sre-book-monitoring
+        use: primary
+      - source: fe-otel-demo-docs
+        use: supplementary
+        note: "Study reference only; too heavy to run at this pace"
+    exercises:
+      - id: x-otel
+        title: "Instrument P1 with OpenTelemetry: structured logs with trace ids, request metrics, traces across HTTP and DB"
+        objectives:
+          - "observability:signals"
+          - "observability:instrument"
+        est_hours: 4
+      - id: x-golden
+        title: "One dashboard with the four golden signals; diagnose an injected slow query from the trace"
+        objectives:
+          - "observability:golden-signals"
+        est_hours: 2
+    assessments:
+      - id: a-obs
+        title: "Redo diagnostic 6: which signal answers which question for an unseen incident"
+        objectives:
+          - "observability:signals"
+          - "observability:instrument"
+          - "observability:golden-signals"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Any P1 request can be followed from log line to trace
+      - Golden-signals dashboard live for the deployed service
+    est_hours: 9
+  - id: m11-load-testing
+    title: Load testing with numeric targets (P1 ships)
+    competencies:
+      - performance-load-testing
+    objectives:
+      - "performance-load-testing:percentile-targets"
+      - "performance-load-testing:test-types"
+      - "performance-load-testing:thresholds-ci"
+    prerequisites:
+      - m10-observability
+    resources:
+      - source: sd-k6-thresholds
+        use: primary
+      - source: sd-k6-test-types
+        use: primary
+      - source: sd-sre-slo
+        use: supplementary
+    exercises:
+      - id: x-k6
+        title: "Write k6 smoke and average-load tests for P1; set a self-chosen target (e.g. p95 < 200 ms, errors < 1% at a stated rps and hardware)"
+        objectives:
+          - "performance-load-testing:percentile-targets"
+          - "performance-load-testing:test-types"
+        est_hours: 3
+      - id: x-k6-ci
+        title: Add the smoke test as a CI gate that fails the build when thresholds break
+        objectives:
+          - "performance-load-testing:thresholds-ci"
+        est_hours: 2
+    assessments:
+      - id: a-load
+        title: Interpret an unseen k6 report and choose the right test type for 4 questions
+        objectives:
+          - "performance-load-testing:percentile-targets"
+          - "performance-load-testing:test-types"
+          - "performance-load-testing:thresholds-ci"
+        purpose: mastery
+        independent: true
+        est_hours: 1
+    completion_criteria:
+      - "Portfolio project 1 complete: backend, DB, logs/metrics, CI/CD, deployed, k6 target met and recorded in README"
+    est_hours: 7
+  - id: m12-caching
+    title: "P2: caching and invalidation"
+    competencies:
+      - caching
+    objectives:
+      - "caching:patterns"
+      - "caching:invalidation"
+    prerequisites:
+      - m11-load-testing
+    resources:
+      - source: sd-aws-caching-challenges
+        use: primary
+      - source: sd-redis-caching-solutions
+        use: primary
+      - source: sd-sdp-donnemartin
+        use: supplementary
+    exercises:
+      - id: x-cache
+        title: "Start P2 (a second product slice or the learner's idea; URL shortener as fallback): add Redis cache-aside with TTL and explicit invalidation; reproduce and fix diagnostic 3's stale profile"
+        objectives:
+          - "caching:patterns"
+          - "caching:invalidation"
+        est_hours: 5
+      - id: x-cache-measure
+        title: "Before/after p95 at a fixed rps with k6; measure hit ratio"
+        objectives:
+          - "caching:patterns"
+        est_hours: 2
+    assessments:
+      - id: a-cache
+        title: "Unseen caching design: pick pattern, TTL and invalidation; handle stampede"
+        objectives:
+          - "caching:patterns"
+          - "caching:invalidation"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Measured p95 improvement recorded
+      - Stale-read test passes after invalidation
+    est_hours: 10
+  - id: m13-resilience
+    title: "Timeouts, retries, rate limits, overload"
+    competencies:
+      - resilience-patterns
+    objectives:
+      - "resilience-patterns:timeouts-retries"
+      - "resilience-patterns:rate-limit"
+      - "resilience-patterns:overload"
+    prerequisites:
+      - m12-caching
+    resources:
+      - source: sd-aws-timeouts-retries-jitter
+        use: primary
+      - source: sd-redis-rate-limiting
+        use: primary
+      - source: sd-sre-handling-overload
+        use: primary
+      - source: sd-sre-cascading-failures
+        use: supplementary
+    exercises:
+      - id: x-retry
+        title: "Timeouts and capped exponential backoff with jitter on P2's outbound calls; fault-inject a slow dependency"
+        objectives:
+          - "resilience-patterns:timeouts-retries"
+        est_hours: 3
+      - id: x-ratelimit
+        title: "Redis-backed rate limiter returning 429 + Retry-After; stress test to show load shedding instead of collapse"
+        objectives:
+          - "resilience-patterns:rate-limit"
+          - "resilience-patterns:overload"
+        est_hours: 4
+    assessments:
+      - id: a-resilience
+        title: "Unseen cascading-failure scenario: identify the cause and the controls"
+        objectives:
+          - "resilience-patterns:timeouts-retries"
+          - "resilience-patterns:rate-limit"
+          - "resilience-patterns:overload"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - "Stress test shows bounded latency and 429s, not timeouts, past capacity"
+    est_hours: 11
+  - id: m14-slo
+    title: SLOs and alerting (P2 ships)
+    competencies:
+      - slo-alerting
+    objectives:
+      - "slo-alerting:define-slo"
+      - "slo-alerting:burn-rate"
+    prerequisites:
+      - m13-resilience
+    resources:
+      - source: ob-sre-book-slo
+        use: primary
+      - source: ob-sre-workbook-slo-alerting
+        use: primary
+    exercises:
+      - id: x-slo
+        title: "Define 2 SLIs/SLOs for P2 and a multi-window burn-rate alert; trigger it with injected errors"
+        objectives:
+          - "slo-alerting:define-slo"
+          - "slo-alerting:burn-rate"
+        est_hours: 4
+    assessments:
+      - id: a-slo
+        title: "Set SLOs and alert rules for an unseen service; critique a noisy alert set"
+        objectives:
+          - "slo-alerting:define-slo"
+          - "slo-alerting:burn-rate"
+        purpose: mastery
+        independent: true
+        est_hours: 1
+    completion_criteria:
+      - Portfolio project 2 complete with all five success-criterion elements
+      - Alert fires on injected burn and stays quiet on a single blip
+    est_hours: 7
+  - id: m15-async
+    title: "P3: queues and background workers"
+    competencies:
+      - async-processing
+    objectives:
+      - "async-processing:offload"
+      - "async-processing:delivery-semantics"
+      - "async-processing:backlog"
+    prerequisites:
+      - m14-slo
+    resources:
+      - source: sd-aws-queue-backlogs
+        use: primary
+      - source: bk-azure-arch-styles
+        use: supplementary
+    exercises:
+      - id: x-queue
+        title: "Start P3: sign-up email and slow image job on a queue with workers; idempotent consumers and a dead-letter queue (redo diagnostic 4)"
+        objectives:
+          - "async-processing:offload"
+          - "async-processing:delivery-semantics"
+        est_hours: 5
+      - id: x-backlog
+        title: "Flood the queue; measure age of oldest message and recover the backlog"
+        objectives:
+          - "async-processing:backlog"
+        est_hours: 2
+    assessments:
+      - id: a-async
+        title: "Unseen design: what goes async, which delivery guarantee, how to handle poison messages"
+        objectives:
+          - "async-processing:offload"
+          - "async-processing:delivery-semantics"
+          - "async-processing:backlog"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Duplicate delivery test shows one effect
+      - Backlog metric on the dashboard
+    est_hours: 10
+  - id: m16-realtime
+    title: Real-time delivery
+    competencies:
+      - realtime-delivery
+    objectives:
+      - "realtime-delivery:choose-transport"
+      - "realtime-delivery:implement-stream"
+    prerequisites:
+      - m15-async
+    resources:
+      - source: bk-mdn-sse
+        use: primary
+      - source: bk-rfc6455-websocket
+        use: primary
+    exercises:
+      - id: x-stream
+        title: "Push job status to the P3 client via SSE (and justify SSE vs WebSocket vs polling); handle reconnect across instances"
+        objectives:
+          - "realtime-delivery:choose-transport"
+          - "realtime-delivery:implement-stream"
+        est_hours: 5
+    assessments:
+      - id: a-realtime
+        title: Pick a transport for 3 unseen features and defend it
+        objectives:
+          - "realtime-delivery:choose-transport"
+        purpose: mastery
+        independent: true
+        est_hours: 1
+    completion_criteria:
+      - Client receives updates after a server instance restart
+    est_hours: 7
+  - id: m17-mobile-analytics
+    title: Mobile backend and product analytics (P3 ships)
+    competencies:
+      - mobile-backend-concerns
+      - product-analytics
+    objectives:
+      - "mobile-backend-concerns:offline-sync"
+      - "mobile-backend-concerns:push"
+      - "product-analytics:tracking-plan"
+      - "product-analytics:analyse"
+    prerequisites:
+      - m16-realtime
+    resources:
+      - source: bk-android-offline-first
+        use: primary
+      - source: bk-fcm-docs
+        use: primary
+      - source: sd-weeebox-mobile-sd
+        use: supplementary
+      - source: ob-posthog-analytics-bp
+        use: primary
+      - source: ob-amplitude-data-planning
+        use: supplementary
+    exercises:
+      - id: x-offline
+        title: "RN client for P3 with offline queueing and sync conflict handling; push notification when the job finishes"
+        objectives:
+          - "mobile-backend-concerns:offline-sync"
+          - "mobile-backend-concerns:push"
+        est_hours: 5
+      - id: x-tracking
+        title: "Tracking plan of 8-12 events, instrument them, answer one funnel question from real data"
+        objectives:
+          - "product-analytics:tracking-plan"
+          - "product-analytics:analyse"
+        est_hours: 3
+    assessments:
+      - id: a-mobile-analytics
+        title: Unseen offline-sync conflict and a flawed tracking plan to fix
+        objectives:
+          - "mobile-backend-concerns:offline-sync"
+          - "mobile-backend-concerns:push"
+          - "product-analytics:tracking-plan"
+          - "product-analytics:analyse"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Portfolio project 3 complete with all five success-criterion elements
+      - Offline edits sync without data loss in a scripted test
+    est_hours: 11
+  - id: m18-distributed-data
+    title: "Data stores, replication and partitioning"
+    competencies:
+      - data-store-selection
+      - distributed-data
+    objectives:
+      - "data-store-selection:fit"
+      - "distributed-data:consistency-models"
+      - "distributed-data:partitioning"
+      - "distributed-data:cross-service"
+    prerequisites:
+      - m17-mobile-analytics
+    resources:
+      - source: bk-aws-choose-db
+        use: primary
+      - source: bk-ddia-site
+        use: primary
+      - source: bk-jepsen-models
+        use: primary
+      - source: bk-azure-data-partitioning
+        use: primary
+      - source: sd-discord-trillions-messages
+        use: supplementary
+    exercises:
+      - id: x-store-fit
+        title: Choose stores for 4 product scenarios with written trade-offs
+        objectives:
+          - "data-store-selection:fit"
+        est_hours: 2
+      - id: x-replica
+        title: "Add a read replica to a local setup; demonstrate read-your-writes violation and a fix"
+        objectives:
+          - "distributed-data:consistency-models"
+        est_hours: 3
+      - id: x-partition-case
+        title: "Case study write-up (Discord messages): partition key, hot partitions, cross-service consistency via outbox"
+        objectives:
+          - "distributed-data:partitioning"
+          - "distributed-data:cross-service"
+        est_hours: 3
+    assessments:
+      - id: a-distributed
+        title: "Unseen scenario: pick store, partition key and consistency model"
+        objectives:
+          - "data-store-selection:fit"
+          - "distributed-data:consistency-models"
+          - "distributed-data:partitioning"
+          - "distributed-data:cross-service"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Independent assessment passed
+      - Replica lag anomaly demonstrated and fixed
+    est_hours: 11
+  - id: m19-system-design
+    title: Backend system design interviews
+    competencies:
+      - system-design-interview
+    objectives:
+      - "system-design-interview:method"
+      - "system-design-interview:trade-offs"
+      - "system-design-interview:canonical-problems"
+    prerequisites:
+      - m18-distributed-data
+    resources:
+      - source: sd-hellointerview-delivery
+        use: primary
+      - source: sd-hellointerview-intro
+        use: primary
+      - source: sd-bytebytego-sdi-framework
+        use: supplementary
+      - source: sd-sdp-donnemartin
+        use: supplementary
+    exercises:
+      - id: x-sd-method
+        title: "Learn one delivery framework; do 2 guided designs (URL shortener, news feed) drawing on P1-P3"
+        objectives:
+          - "system-design-interview:method"
+          - "system-design-interview:trade-offs"
+        est_hours: 6
+      - id: x-sd-mocks
+        title: "6 timed solo mocks of canonical problems (chat, rate limiter, notification system, ...) recorded and self-graded against the rubric"
+        objectives:
+          - "system-design-interview:canonical-problems"
+          - "system-design-interview:trade-offs"
+        est_hours: 10
+    assessments:
+      - id: a-sd
+        title: Independent 45-minute mock on an unseen problem graded against the rubric
+        objectives:
+          - "system-design-interview:method"
+          - "system-design-interview:trade-offs"
+          - "system-design-interview:canonical-problems"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Two consecutive unseen mocks scored at senior level on the rubric
+    est_hours: 19
+  - id: m20-client-design
+    title: Senior frontend and client system design
+    competencies:
+      - senior-frontend-depth
+      - client-system-design
+    objectives:
+      - "senior-frontend-depth:profiling"
+      - "senior-frontend-depth:state-effects"
+      - "senior-frontend-depth:a11y"
+      - "client-system-design:radio"
+      - "client-system-design:mobile-design"
+    prerequisites:
+      - m19-system-design
+    resources:
+      - source: fe-react-profiler-ref
+        use: primary
+      - source: fe-rn-profiling
+        use: primary
+      - source: fe-react-you-might-not-need-effect
+        use: primary
+      - source: fe-wcag22-whats-new
+        use: supplementary
+      - source: sd-feih-frontend-sd
+        use: primary
+      - source: sd-weeebox-mobile-sd
+        use: primary
+    exercises:
+      - id: x-fe-gaps
+        title: "Profile the P3 RN client and one web page; fix the top regression found (targets the diagnostic-7 gap)"
+        objectives:
+          - "senior-frontend-depth:profiling"
+          - "senior-frontend-depth:state-effects"
+          - "senior-frontend-depth:a11y"
+        est_hours: 3
+      - id: x-radio
+        title: "3 timed client system design mocks (news feed, chat app, offline-first mobile app) using RADIO"
+        objectives:
+          - "client-system-design:radio"
+          - "client-system-design:mobile-design"
+        est_hours: 5
+    assessments:
+      - id: a-fe-diag
+        title: "Diagnostic: profiling, effect misuse and accessibility review of unseen code"
+        objectives:
+          - "senior-frontend-depth:profiling"
+          - "senior-frontend-depth:state-effects"
+          - "senior-frontend-depth:a11y"
+        purpose: diagnostic
+        independent: true
+        est_hours: 1
+      - id: a-client-sd
+        title: Independent client system design mock on an unseen product
+        objectives:
+          - "client-system-design:radio"
+          - "client-system-design:mobile-design"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Diagnostic gaps closed or logged
+      - Unseen client design mock scored at senior level
+    est_hours: 12
+  - id: m21-coding-interview
+    title: Algorithmic coding interviews
+    competencies:
+      - coding-interview
+    objectives:
+      - "coding-interview:patterns"
+      - "coding-interview:method"
+    prerequisites:
+      - m20-client-design
+    resources:
+      - source: iv-tih-coding-interview-prep
+        use: primary
+      - source: iv-tih-study-cheatsheet
+        use: primary
+      - source: iv-grokking-coding-interview
+        use: supplementary
+      - source: iv-tih-coding-techniques
+        use: supplementary
+    exercises:
+      - id: x-patterns
+        title: "Work through core patterns (hashing, two pointers, sliding window, BFS/DFS, heaps, binary search, DP basics), about 40 problems, spaced"
+        objectives:
+          - "coding-interview:patterns"
+        est_hours: 18
+      - id: x-coding-mocks
+        title: 4 timed mocks narrated aloud with the clarify-plan-code-test method
+        objectives:
+          - "coding-interview:method"
+        est_hours: 4
+    assessments:
+      - id: a-coding
+        title: "Two unseen medium problems in 45 minutes each, no help"
+        objectives:
+          - "coding-interview:patterns"
+          - "coding-interview:method"
+        purpose: mastery
+        independent: true
+        est_hours: 2
+    completion_criteria:
+      - Solves 2 unseen mediums within time with tests and complexity stated
+    est_hours: 25
+  - id: m22-practical-behavioral
+    title: Practical coding and behavioral rounds
+    competencies:
+      - practical-coding
+      - behavioral-interview
+    objectives:
+      - "practical-coding:navigate-extend"
+      - "practical-coding:ai-assisted"
+      - "behavioral-interview:story-bank"
+      - "behavioral-interview:delivery"
+    prerequisites:
+      - m21-coding-interview
+    resources:
+      - source: iv-hellointerview-meta-ai-coding
+        use: primary
+      - source: iv-interviewingio-meta-ai-coding
+        use: supplementary
+      - source: iv-tih-behavioral
+        use: primary
+      - source: iv-mit-capd-star
+        use: primary
+    exercises:
+      - id: x-practical
+        title: "Two timed exercises extending an unfamiliar open-source codebase, one with AI assistance under stated rules"
+        objectives:
+          - "practical-coding:navigate-extend"
+          - "practical-coding:ai-assisted"
+        est_hours: 4
+      - id: x-stories
+        title: "Write 8 STAR stories drawn from P1-P3 and prior work; rehearse aloud"
+        objectives:
+          - "behavioral-interview:story-bank"
+          - "behavioral-interview:delivery"
+        est_hours: 4
+    assessments:
+      - id: a-practical-behavioral
+        title: Unseen practical extension task plus 3 behavioral questions answered from the story bank
+        objectives:
+          - "practical-coding:navigate-extend"
+          - "practical-coding:ai-assisted"
+          - "behavioral-interview:story-bank"
+          - "behavioral-interview:delivery"
+        purpose: mastery
+        independent: true
+        est_hours: 2
+    completion_criteria:
+      - "8-story bank covers conflict, failure, leadership, ambiguity"
+      - Unseen extension task completed with tests in time
+    est_hours: 12
+  - id: m23-llm-integration
+    title: "P4: LLM integration"
+    competencies:
+      - llm-integration
+    objectives:
+      - "llm-integration:api-basics"
+      - "llm-integration:prompting"
+      - "llm-integration:structured-output"
+    prerequisites:
+      - m22-practical-behavioral
+    resources:
+      - source: ob-huyen-aie-book-repo
+        use: primary
+      - source: ob-claude-tool-use-docs
+        use: primary
+      - source: ob-openai-structured-outputs
+        use: supplementary
+    exercises:
+      - id: x-llm-feature
+        title: "Start P4: an LLM feature in the learner's product with streaming, timeouts, cost logging and schema-validated structured output"
+        objectives:
+          - "llm-integration:api-basics"
+          - "llm-integration:prompting"
+          - "llm-integration:structured-output"
+        est_hours: 5
+    assessments:
+      - id: a-llm-diag
+        title: "Diagnostic: unseen extraction task with structured output, prompt iteration and failure handling"
+        objectives:
+          - "llm-integration:api-basics"
+          - "llm-integration:prompting"
+          - "llm-integration:structured-output"
+        purpose: diagnostic
+        independent: true
+        est_hours: 1
+    completion_criteria:
+      - "Feature returns schema-valid output or a handled error on 100% of a 30-input test set"
+      - Gaps from the diagnostic fixed
+    est_hours: 8
+  - id: m24-evals
+    title: Evaluating LLM features
+    competencies:
+      - ai-evaluation
+    objectives:
+      - "ai-evaluation:criteria-dataset"
+      - "ai-evaluation:error-analysis"
+      - "ai-evaluation:graders"
+      - "ai-evaluation:regression"
+    prerequisites:
+      - m23-llm-integration
+    resources:
+      - source: ob-claude-develop-tests
+        use: primary
+      - source: iv-hamel-your-ai-needs-evals
+        use: primary
+      - source: iv-hamel-field-guide
+        use: primary
+      - source: iv-eugeneyan-llm-evaluators
+        use: supplementary
+      - source: iv-zheng-2023-llm-as-judge
+        use: supplementary
+    exercises:
+      - id: x-error-analysis
+        title: "Review 50+ P4 traces by hand, build a failure taxonomy, write success criteria and a 50-100 case dataset"
+        objectives:
+          - "ai-evaluation:criteria-dataset"
+          - "ai-evaluation:error-analysis"
+        est_hours: 5
+      - id: x-graders
+        title: "Code graders plus one LLM judge calibrated against own labels (report agreement); run in CI as a regression gate"
+        objectives:
+          - "ai-evaluation:graders"
+          - "ai-evaluation:regression"
+        est_hours: 5
+    assessments:
+      - id: a-evals
+        title: "Unseen feature: design criteria, dataset, graders and a regression gate; critique a bad eval"
+        objectives:
+          - "ai-evaluation:criteria-dataset"
+          - "ai-evaluation:error-analysis"
+          - "ai-evaluation:graders"
+          - "ai-evaluation:regression"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Eval suite gates P4 prompt changes in CI
+      - Judge agreement with human labels reported
+    est_hours: 13
+  - id: m25-rag
+    title: Retrieval and RAG
+    competencies:
+      - retrieval-rag
+    objectives:
+      - "retrieval-rag:why-rag"
+      - "retrieval-rag:pipeline"
+      - "retrieval-rag:measure"
+    prerequisites:
+      - m24-evals
+    resources:
+      - source: ob-lewis-2020-rag
+        use: primary
+      - source: ob-openai-embeddings
+        use: primary
+      - source: ob-pgvector-readme
+        use: primary
+    exercises:
+      - id: x-rag
+        title: "RAG over the product's own content using Postgres + pgvector: chunking, embeddings, hybrid search, citations"
+        objectives:
+          - "retrieval-rag:why-rag"
+          - "retrieval-rag:pipeline"
+        est_hours: 6
+      - id: x-rag-measure
+        title: "Measure retrieval (recall@k) separately from answer quality; one improvement with before/after numbers"
+        objectives:
+          - "retrieval-rag:measure"
+        est_hours: 4
+    assessments:
+      - id: a-rag
+        title: "Unseen RAG failure: diagnose retrieval vs generation and propose fixes; redo diagnostic 8"
+        objectives:
+          - "retrieval-rag:why-rag"
+          - "retrieval-rag:pipeline"
+          - "retrieval-rag:measure"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Retrieval and answer metrics recorded before/after one change
+    est_hours: 13
+  - id: m26-agents-security
+    title: "Tool use, agents and LLM security"
+    competencies:
+      - agents-tool-use
+      - llm-app-security
+    objectives:
+      - "agents-tool-use:tool-calling"
+      - "agents-tool-use:workflow-vs-agent"
+      - "agents-tool-use:bounded-agent"
+      - "llm-app-security:threats"
+    prerequisites:
+      - m25-rag
+    resources:
+      - source: ob-anthropic-effective-agents
+        use: primary
+      - source: ob-claude-tool-use-docs
+        use: primary
+      - source: ob-yao-2022-react
+        use: supplementary
+      - source: ob-owasp-llm-top10
+        use: primary
+    exercises:
+      - id: x-tools
+        title: "Add 2-3 tools to P4; implement first as a fixed workflow, then as a bounded agent with step/cost limits; compare on the eval set"
+        objectives:
+          - "agents-tool-use:tool-calling"
+          - "agents-tool-use:workflow-vs-agent"
+          - "agents-tool-use:bounded-agent"
+        est_hours: 6
+      - id: x-injection
+        title: "Red-team P4 with indirect prompt injection via retrieved content; add mitigations and tests"
+        objectives:
+          - "llm-app-security:threats"
+        est_hours: 3
+    assessments:
+      - id: a-agents-sec
+        title: "Unseen design: workflow or agent, tool permissions, and injection threats"
+        objectives:
+          - "agents-tool-use:workflow-vs-agent"
+          - "agents-tool-use:bounded-agent"
+          - "llm-app-security:threats"
+        purpose: mastery
+        independent: true
+        est_hours: 1.5
+    completion_criteria:
+      - Workflow vs agent comparison has numbers
+      - Injection tests in CI
+    est_hours: 12
+  - id: m27-ai-production
+    title: AI quality in production (P4 ships)
+    competencies:
+      - ai-production-quality
+    objectives:
+      - "ai-production-quality:scorecard"
+      - "ai-production-quality:online-signals"
+    prerequisites:
+      - m26-agents-security
+    resources:
+      - source: iv-openai-eval-best-practices
+        use: primary
+      - source: iv-google-sre-monitoring
+        use: supplementary
+      - source: iv-webdev-core-web-vitals
+        use: primary
+    exercises:
+      - id: x-scorecard
+        title: "Scorecard for P4: eval scores, p95 latency, cost per request, error rate, Core Web Vitals, plus online feedback signals"
+        objectives:
+          - "ai-production-quality:scorecard"
+          - "ai-production-quality:online-signals"
+        est_hours: 5
+    assessments:
+      - id: a-ai-prod
+        title: "Unseen AI feature: define a release scorecard and online signals"
+        objectives:
+          - "ai-production-quality:scorecard"
+          - "ai-production-quality:online-signals"
+        purpose: mastery
+        independent: true
+        est_hours: 1
+    completion_criteria:
+      - "Portfolio project 4 complete: all five success-criterion elements plus evals"
+      - Scorecard in README with real numbers
+    est_hours: 8
+checkpoints:
+  - id: cp1-data-backend
+    title: "Mixed review: SQL, schema, indexes, transactions, APIs, auth"
+    after_module: m07-api-robustness
+    reviews:
+      - sql-querying
+      - relational-schema-design
+      - indexing-query-plans
+      - transactions-concurrency
+      - http-api-design
+      - authn-authz
+      - api-robustness
+    est_hours: 2
+  - id: cp2-p1-shipped
+    title: "P1 retrospective and review: architecture, delivery, observability, load testing"
+    after_module: m11-load-testing
+    reviews:
+      - architecture-fundamentals
+      - containers-config
+      - ci-cd
+      - cloud-deployment
+      - observability
+      - performance-load-testing
+    est_hours: 2
+  - id: cp3-scaling
+    title: "Scaling review: caching, resilience, SLOs, async, real-time, mobile"
+    after_module: m17-mobile-analytics
+    reviews:
+      - caching
+      - resilience-patterns
+      - slo-alerting
+      - async-processing
+      - realtime-delivery
+      - mobile-backend-concerns
+    est_hours: 2
+  - id: cp4-interview-loop
+    title: "Full mock senior full-stack loop: coding, system design, client design, behavioral"
+    after_module: m22-practical-behavioral
+    reviews:
+      - coding-interview
+      - system-design-interview
+      - client-system-design
+      - behavioral-interview
+      - practical-coding
+    est_hours: 4
+  - id: cp5-ai
+    title: "AI layer review: integration, evals, RAG, agents, security, production quality"
+    after_module: m27-ai-production
+    reviews:
+      - llm-integration
+      - ai-evaluation
+      - retrieval-rag
+      - agents-tool-use
+      - llm-app-security
+      - ai-production-quality
+    est_hours: 2
+capstone:
+  title: "P5: solo AI-first product, end to end"
+  description: "Build and launch the learner's own product idea alone: web or React Native client, typed API on Postgres, at least one LLM feature (RAG or tools), deployed with CI/CD, observability, SLOs and analytics, reusing P1-P4 code."
+  competencies:
+    - http-api-design
+    - relational-schema-design
+    - authn-authz
+    - cloud-deployment
+    - observability
+    - performance-load-testing
+    - slo-alerting
+    - product-analytics
+    - ai-evaluation
+    - retrieval-rag
+    - ai-production-quality
+  completion_criteria:
+    - "Deployed publicly with CI/CD, logs/metrics/traces and a k6 test meeting a stated numeric target (p95 at a stated rps)"
+    - "Eval suite with at least 50 cases gating releases; scorecard with eval, latency, cost and Core Web Vitals numbers"
+    - At least one SLO with a burn-rate alert and a tracking plan with live events
+    - Portfolio project 5 written up in a README suitable for interviews
+  est_hours: 40
+approval:
+  revision: 2
+  date: 2026-12-02
+  statement: "I confirm the schedule and the curriculum of the full stack AI engineer programme, and we can proceed."
+  content_sha256: 728fa3b1942578541fbb96fed550e27218555c0d6f09787bb6fb20c32158e2a9

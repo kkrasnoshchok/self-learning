@@ -1,0 +1,35 @@
+schema_version: 1
+id: asm-005
+type: delayed_review
+competency: relational-transactions-isolation
+difficulty: medium
+title: "Code review: retry wrapper and side effects in a wallet transfer"
+prompt: "A wallet service (PostgreSQL, Python, psycopg 3) moves money between users. The connection was opened\nwith autocommit=True, so the function issues BEGIN and COMMIT itself. Ignore overdraft/balance checks;\nfocus on transactions, retries and side effects. A teammate asks you to review this function:\n\n   1  import time\n   2\n   3  def transfer(conn, from_id, to_id, amount):\n   4      with conn.cursor() as cur:\n   5          cur.execute(\"BEGIN ISOLATION LEVEL SERIALIZABLE\")\n   6          cur.execute(\"INSERT INTO transfers (from_id, to_id, amount) VALUES (%s, %s, %s) RETURNING id\",\n   7                      (from_id, to_id, amount))\n   8          transfer_id = cur.fetchone()[0]\n   9          events.publish(\"transfer.created\", {\"id\": transfer_id, \"amount\": amount})   # Kafka\n  10          for account_id, delta in ((from_id, -amount), (to_id, amount)):\n  11              while True:\n  12                  try:\n  13                      cur.execute(\"UPDATE wallets SET balance = balance + %s WHERE id = %s\",\n  14                                  (delta, account_id))\n  15                      break\n  16                  except Exception:\n  17                      time.sleep(0.1)\n  18          push.notify(to_id, f\"You received {amount}\")                                 # mobile push\n  19          cur.execute(\"COMMIT\")\n  20      return transfer_id\n\nUnder load the team sees: some transfer requests never return, the accounting service (which consumes\nthe Kafka topic) shows transfers that do not exist in the database, and some users get a \"You received\"\npush for money that never arrived. Answer the items below. Code can be short; small syntax slips are fine.\n"
+task_id: wallet-transfer-retry-review-1a
+objective: "relational-transactions-isolation:transaction-retry"
+items:
+  - id: q1-sqlstate-serialization
+    prompt: "What SQLSTATE code does PostgreSQL send when it aborts a transaction because of a serialization failure? Give the 5-character code."
+  - id: q2-sqlstate-deadlock
+    prompt: "What SQLSTATE code does PostgreSQL send when it aborts a transaction because it detected a deadlock? Give the 5-character code."
+  - id: q3-side-effect-line
+    prompt: Give the line number of the first call in transfer() that has an effect outside PostgreSQL and runs before the transaction is committed. Answer with the number only.
+  - id: q4-defects
+    prompt: "List the defects in transfer() related to transactions, retries and side effects. For each one, give the line number(s) and what goes wrong at runtime. In particular: after line 13 fails once with a serialization failure, what happens on the next loop iteration, and why?"
+  - id: q5-fix
+    prompt: Rewrite transfer() with psycopg and plain SQL so that it retries correctly and its side effects are safe. Keep it short.
+  - id: q6-orm
+    prompt: "The team also has an SQLAlchemy ORM version whose work runs inside `with Session(engine) as session, session.begin():`. In a few lines of code or pseudocode, show where the retry loop goes relative to that block, and how your except clause decides that an error is retryable."
+program: ai-product-engineer
+review_session: review-001
+rubric_sha256: e337c0e38f82208311537b158f78c95f225f1882ef9815930fa975de7153e3b0
+status: issued
+created: "2026-11-10T16:38:14Z"
+updated: "2026-11-10T16:38:14Z"
+attempt:
+  assistance: none
+  hints: []
+history:
+  - ts: "2026-11-10T16:38:14Z"
+    to: issued
+curriculum_revision: 2

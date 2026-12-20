@@ -1,0 +1,1019 @@
+schema_version: 1
+id: fullstack-ai-engineer
+revision: 1
+created: 2026-12-01
+competencies:
+  - id: http-api-design
+    name: HTTP and resource-oriented API design
+    description: "Designs HTTP APIs for web and mobile clients with correct method and status semantics, resource modelling and a machine-readable error contract."
+    objectives:
+      - id: resource-model
+        text: "Model a domain as resources with standard methods, plus custom methods and long-running operations where needed."
+      - id: error-contract
+        text: Return consistent problem-details error bodies (RFC 9457) without leaking internals.
+      - id: validation
+        text: Validate requests at the trust boundary against an explicit schema.
+    prerequisites: []
+    priority: core
+    level: proficient
+    sources:
+      - bk-google-aip
+      - bk-ms-azure-api-guidelines
+      - bk-zalando-api-guidelines
+      - bk-rfc9457
+    assessment_criteria:
+      - objective: resource-model
+        criterion: "Given a product feature, produces an endpoint list whose methods, paths and status codes follow one published guideline and justifies each non-standard method."
+      - objective: error-contract
+        criterion: "Writes problem+json responses for validation, auth and conflict errors with correct status codes and no stack traces or internal identifiers."
+      - objective: validation
+        criterion: "Implements server-side schema validation that rejects malformed input with a 4xx problem response, demonstrated by tests."
+    applications:
+      - REST backend for a web and React Native client
+      - Public or partner API
+  - id: api-robustness
+    name: "API evolution, pagination and idempotency"
+    description: "Keeps APIs safe to retry, paginate and evolve: idempotency keys, cursor pagination and backward-compatible change, aware that versioning mechanics are disputed."
+    objectives:
+      - id: idempotency
+        text: Implement idempotency keys for unsafe operations so client retries cannot duplicate effects.
+      - id: pagination
+        text: Choose and implement cursor-based pagination and explain its trade-offs against offset pagination.
+      - id: evolution
+        text: Evolve an API without breaking existing web and mobile clients.
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: proficient
+    sources:
+      - bk-stripe-idempotency
+      - bk-zalando-api-guidelines
+      - bk-ms-azure-api-guidelines
+      - bk-google-aip
+    assessment_criteria:
+      - objective: idempotency
+        criterion: "Implements an idempotency-key store that returns the first response on replay and rejects reuse with different parameters, shown by a concurrent-retry test."
+      - objective: pagination
+        criterion: Implements opaque-cursor pagination stable under inserts and explains why offset and total counts are discouraged at scale.
+      - objective: evolution
+        criterion: "Classifies a list of proposed changes as breaking or non-breaking and proposes a migration path, naming the versioning approach chosen and the disagreement among guidelines."
+    applications:
+      - Payment or order endpoints that mobile clients retry
+      - Infinite-scroll feeds
+  - id: realtime-delivery
+    name: Real-time delivery to clients
+    description: "Chooses between polling, server-sent events and WebSockets for server-to-client updates and implements one with reconnection and authentication."
+    objectives:
+      - id: choose-transport
+        text: "Compare polling, SSE and WebSockets for a given real-time requirement."
+      - id: implement-stream
+        text: Implement an authenticated streaming endpoint with reconnection handling.
+    prerequisites:
+      - http-api-design
+    priority: important
+    level: working
+    sources:
+      - bk-rfc6455-websocket
+      - bk-mdn-sse
+    assessment_criteria:
+      - objective: choose-transport
+        criterion: "For two scenarios (one-way notifications, two-way chat) picks a transport and justifies it on direction, proxies, reconnection and browser support."
+      - objective: implement-stream
+        criterion: "Builds an SSE or WebSocket endpoint that authenticates the client, survives a reconnect without losing events it promised to deliver, and checks Origin where relevant."
+    applications:
+      - Chat and presence
+      - Streaming LLM responses to a UI
+  - id: backend-testing
+    name: Backend testing strategy
+    description: "Applies a test pyramid to backend services: unit tests, integration tests against real dependencies, and consumer-driven contract tests between clients and services."
+    objectives:
+      - id: pyramid
+        text: "Decide which behaviours belong in unit, integration, contract and end-to-end tests."
+      - id: integration-real-deps
+        text: Write integration tests that run against a real database in a disposable container.
+      - id: contract-tests
+        text: Explain and set up a consumer-driven contract between a client and an API.
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: working
+    sources:
+      - bk-fowler-test-pyramid
+      - bk-testcontainers
+      - bk-pact-docs
+    assessment_criteria:
+      - objective: pyramid
+        criterion: "For a given service, allocates test cases to pyramid layers and justifies each with cost, speed and confidence."
+      - objective: integration-real-deps
+        criterion: "Provides an integration test suite that starts a throwaway Postgres, applies migrations and passes in CI."
+      - objective: contract-tests
+        criterion: Describes how a consumer contract catches a breaking API change before deploy and sets up one contract check.
+    applications:
+      - CI gates for every portfolio project
+  - id: sql-querying
+    name: Hand-written SQL querying
+    description: "Writes correct SQL by hand: joins, aggregates with GROUP BY and HAVING, subqueries and CTEs, window functions and date filters."
+    objectives:
+      - id: joins-aggregates
+        text: "Write multi-table queries with joins, aggregates and filtering on groups."
+      - id: ctes-windows
+        text: "Use CTEs and window functions for ranking, running totals and per-group top-N."
+      - id: null-semantics
+        text: "Reason about NULLs, outer joins and duplicate rows in results."
+    prerequisites: []
+    priority: core
+    level: proficient
+    sources:
+      - bk-pg-tutorial
+      - bk-cmu-15445-f25
+      - fe-cmu-15445-fall2026
+    assessment_criteria:
+      - objective: joins-aggregates
+        criterion: "Without an ORM, writes a query such as top-N users by order total in a date window that returns correct results on a test dataset."
+      - objective: ctes-windows
+        criterion: Solves a per-group ranking task with a window function and explains how it differs from GROUP BY.
+      - objective: null-semantics
+        criterion: Predicts the output of queries involving LEFT JOIN and NULL comparisons and fixes a query that double-counts rows.
+    applications:
+      - Analytics queries
+      - Reports and dashboards
+      - Debugging ORM-generated SQL
+  - id: relational-schema-design
+    name: Relational schema design
+    description: "Designs relational schemas with keys, constraints and foreign keys that keep data valid, and chooses deliberately when to normalize or denormalize."
+    objectives:
+      - id: keys-constraints
+        text: "Enforce integrity with primary keys, unique, check, not-null and foreign-key constraints."
+      - id: normalization
+        text: Identify update anomalies and normalize or deliberately denormalize a schema.
+    prerequisites:
+      - sql-querying
+    priority: core
+    level: proficient
+    sources:
+      - bk-pg-constraints
+      - bk-pg-tutorial
+      - bk-cmu-15445-f25
+    assessment_criteria:
+      - objective: keys-constraints
+        criterion: "Produces DDL for a product domain in which invalid states are rejected by the database, shown by failing inserts."
+      - objective: normalization
+        criterion: "Spots redundancy in a given table, normalizes it and justifies any denormalization by a named read path. (Assumption: no inspected normalization source; grounded in course topic lists.)"
+    applications:
+      - "Every portfolio project's data model"
+  - id: indexing-query-plans
+    name: Indexing and query plans
+    description: "Explains how B-tree and other indexes work, designs indexes for real query patterns, and reads EXPLAIN output to diagnose slow queries."
+    objectives:
+      - id: index-mechanics
+        text: Explain why an index speeds up a lookup and what it costs on writes and storage.
+      - id: index-design
+        text: "Design single and multicolumn indexes for WHERE, ORDER BY and pagination patterns."
+      - id: read-plans
+        text: Read EXPLAIN / EXPLAIN ANALYZE to find and fix a slow query.
+    prerequisites:
+      - sql-querying
+      - relational-schema-design
+    priority: core
+    level: proficient
+    sources:
+      - bk-pg-indexes
+      - bk-pg-explain
+      - bk-use-the-index-luke
+    assessment_criteria:
+      - objective: index-mechanics
+        criterion: "Explains B-tree lookup versus sequential scan for an equality filter on a large table and names write, storage and maintenance costs."
+      - objective: index-design
+        criterion: "For a set of queries, proposes indexes with column order justified and shows the planner uses them."
+      - objective: read-plans
+        criterion: "Given a slow query, identifies the costly plan node from EXPLAIN ANALYZE and fixes it with an index or rewrite, showing before and after timings."
+    applications:
+      - p95 latency targets in load-tested projects
+  - id: transactions-concurrency
+    name: "Transactions, isolation and locking"
+    description: "Uses transactions, isolation levels and locking (row locks, atomic updates, optimistic concurrency) to keep data correct under concurrent access."
+    objectives:
+      - id: anomalies
+        text: "Name concurrency anomalies (lost update, non-repeatable read, phantom, write skew) and which isolation levels prevent them in PostgreSQL."
+      - id: fix-races
+        text: "Prevent races with atomic updates, SELECT FOR UPDATE or optimistic version checks."
+      - id: deadlocks-retries
+        text: Recognise deadlocks and serialization failures and retry safely.
+    prerequisites:
+      - sql-querying
+    priority: core
+    level: proficient
+    sources:
+      - bk-pg-mvcc-intro
+      - bk-pg-isolation
+      - bk-pg-explicit-locking
+    assessment_criteria:
+      - objective: anomalies
+        criterion: "Maps each anomaly to the lowest PostgreSQL isolation level that prevents it, including that Serializable may require retries."
+      - objective: fix-races
+        criterion: Fixes a concurrent-debit bug with two different techniques and demonstrates correctness with a concurrent test.
+      - objective: deadlocks-retries
+        criterion: Explains a deadlock from lock order and implements bounded retry on serialization failure.
+    applications:
+      - "Balances, inventory, bookings"
+  - id: schema-migrations
+    name: Schema migrations in production
+    description: Evolves a live database schema with versioned migrations while avoiding locks that block traffic.
+    objectives:
+      - id: versioned-migrations
+        text: "Manage schema changes as versioned, reviewed migrations applied in every environment."
+      - id: zero-downtime
+        text: Plan expand-and-contract changes that avoid long locks.
+    prerequisites:
+      - relational-schema-design
+      - transactions-concurrency
+    priority: important
+    level: working
+    sources:
+      - bk-fowler-evodb
+      - bk-pg-explicit-locking
+    assessment_criteria:
+      - objective: versioned-migrations
+        criterion: Shows a migration history applied automatically in CI and in a deployed environment.
+      - objective: zero-downtime
+        criterion: "Plans a column rename or NOT NULL addition in steps that never take an ACCESS EXCLUSIVE lock for long, and uses CREATE INDEX CONCURRENTLY where needed."
+    applications:
+      - Shipping schema changes without downtime
+  - id: data-store-selection
+    name: Choosing data stores
+    description: "Chooses between relational, key-value, document, search, vector and object stores by data shape, access pattern and consistency needs."
+    objectives:
+      - id: fit
+        text: Match a workload to a store type and justify the trade-off.
+    prerequisites:
+      - relational-schema-design
+    priority: important
+    level: working
+    sources:
+      - bk-aws-choose-db
+      - bk-ddia-site
+      - bk-ddia-2e-announcement
+    assessment_criteria:
+      - objective: fit
+        criterion: "For four workloads (sessions, product catalog, full-text search, file uploads) picks a store and names what is given up compared with Postgres."
+    applications:
+      - Sessions in Redis
+      - Uploads in object storage
+      - Vectors in Postgres with pgvector
+  - id: authn-authz
+    name: Authentication and authorization
+    description: Implements authentication and server-side authorization for web and mobile clients following OWASP and OAuth 2.0 security best practice.
+    objectives:
+      - id: sessions-tokens
+        text: "Choose and implement sessions or tokens for web and mobile, including OAuth with PKCE for public clients."
+      - id: object-authz
+        text: "Enforce deny-by-default, object-level authorization on every request on the server."
+      - id: credential-baseline
+        text: "Apply OWASP baseline rules for passwords, MFA and session lifecycle."
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: proficient
+    sources:
+      - bk-rfc9700-oauth-bcp
+      - sd-owasp-cs-authentication
+      - sd-owasp-cs-session
+      - sd-owasp-cs-authorization
+      - bk-owasp-api-top10-2023
+      - sd-nextjs-auth-guide
+    assessment_criteria:
+      - objective: sessions-tokens
+        criterion: "Implements login for a web and a mobile client with secure cookie flags or rotated refresh tokens, and explains why PKCE is required for public clients."
+      - objective: object-authz
+        criterion: "Finds and fixes a broken object-level authorization bug in a given API and adds a test proving another user's object is denied."
+      - objective: credential-baseline
+        criterion: "Reviews an auth flow against the OWASP cheat sheets and lists concrete deviations, including where framework examples diverge from OWASP."
+    applications:
+      - Multi-tenant SaaS
+      - Mobile app login
+  - id: app-security-baseline
+    name: Application security baseline
+    description: "Protects a product against the OWASP Top 10, manages secrets and dependencies, and meets basic personal-data obligations such as GDPR."
+    objectives:
+      - id: top10
+        text: "Recognise and prevent the OWASP Top 10:2025 risks, especially access control, injection and misconfiguration."
+      - id: secrets-deps
+        text: Keep secrets out of code and manage dependency risk.
+      - id: privacy
+        text: Apply core GDPR obligations to a product that stores personal data.
+    prerequisites:
+      - authn-authz
+    priority: core
+    level: working
+    sources:
+      - sd-owasp-top10-2025
+      - sd-owasp-top10-a03-supply-chain
+      - sd-owasp-cs-secrets
+      - sd-owasp-asvs
+      - sd-owasp-dependency-check
+      - sd-github-secret-scanning
+      - sd-gdpr-eu-checklist
+    assessment_criteria:
+      - objective: top10
+        criterion: "Given a code sample, identifies the applicable Top 10 categories and fixes injection and access-control flaws."
+      - objective: secrets-deps
+        criterion: "Shows a project with secrets in a managed store, secret scanning and dependency auditing enabled in CI."
+      - objective: privacy
+        criterion: "For a product, lists the lawful basis, privacy notice, data-subject requests (access, deletion) and retention it must support."
+    applications:
+      - Pre-launch security review of any product
+  - id: architecture-fundamentals
+    name: Service architecture fundamentals
+    description: "Designs stateless, twelve-factor services and chooses between a modular monolith and services by explicit trade-offs."
+    objectives:
+      - id: stateless
+        text: "Build stateless, disposable processes with config and backing services attached externally."
+      - id: monolith-vs-services
+        text: Argue monolith-first versus microservices for a product and team size.
+      - id: sync-async
+        text: Choose synchronous calls or asynchronous messaging between components.
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: proficient
+    sources:
+      - bk-twelve-factor
+      - bk-fowler-monolith-first
+      - bk-fowler-microservices
+      - bk-azure-arch-styles
+    assessment_criteria:
+      - objective: stateless
+        criterion: "Identifies state that breaks horizontal scaling (in-memory sessions, local files) in a given design and moves it to a backing service."
+      - objective: monolith-vs-services
+        criterion: Writes a short decision record choosing an architecture style with the operational costs named.
+      - objective: sync-async
+        criterion: "For three interactions, chooses sync or async and names the failure mode each choice introduces."
+    applications:
+      - Every portfolio project
+      - System design interviews
+  - id: caching
+    name: Caching and invalidation
+    description: "Applies caching patterns at the right layer and keeps caches correct with invalidation, TTLs and stampede protection."
+    objectives:
+      - id: patterns
+        text: "Choose cache-aside, write-through or write-behind for a workload."
+      - id: invalidation
+        text: Keep cached data fresh after writes and survive cache failures.
+    prerequisites:
+      - architecture-fundamentals
+      - sql-querying
+    priority: core
+    level: proficient
+    sources:
+      - sd-aws-caching-challenges
+      - sd-redis-caching-solutions
+      - sd-sdp-donnemartin
+    assessment_criteria:
+      - objective: patterns
+        criterion: Picks a pattern for a given read/write mix and names its consistency and durability trade-off.
+      - objective: invalidation
+        criterion: "Fixes a stale-profile bug with an invalidation or versioning strategy and explains TTL, negative caching and stampede protection."
+    applications:
+      - User profiles and feeds
+      - Reducing database load to meet a p95 target
+  - id: async-processing
+    name: Queues and background workers
+    description: "Moves slow or unreliable work to queues and workers with retries, idempotent handlers, dead-letter handling and backlog monitoring."
+    objectives:
+      - id: offload
+        text: Design a job queue and worker for slow work triggered by a request.
+      - id: delivery-semantics
+        text: "Handle at-least-once delivery with idempotent handlers, retries and dead-letter queues."
+      - id: backlog
+        text: Monitor and recover from queue backlogs.
+    prerequisites:
+      - architecture-fundamentals
+      - api-robustness
+    priority: core
+    level: proficient
+    sources:
+      - sd-aws-queue-backlogs
+      - bk-zalando-api-guidelines
+      - bk-azure-arch-styles
+    assessment_criteria:
+      - objective: offload
+        criterion: "Redesigns a sign-up flow so email and image generation run in a worker, with the API returning immediately and the client learning the result."
+      - objective: delivery-semantics
+        criterion: Shows that a duplicated message does not duplicate side effects and that a poison message lands in a DLQ.
+      - objective: backlog
+        criterion: Defines an alarm on age of the oldest message and a plan to drain a backlog after an outage.
+    applications:
+      - "Email, media processing, LLM batch jobs"
+  - id: resilience-patterns
+    name: Resilience under failure and overload
+    description: "Keeps services up under failure and overload with timeouts, retries with backoff and jitter, rate limiting, load shedding and sensible load balancing."
+    objectives:
+      - id: timeouts-retries
+        text: Set timeouts from downstream latency and retry with capped exponential backoff and jitter at one layer.
+      - id: rate-limit
+        text: Implement rate limiting and explain algorithm trade-offs.
+      - id: overload
+        text: Prevent cascading failure with load shedding and graceful degradation.
+    prerequisites:
+      - architecture-fundamentals
+      - api-robustness
+    priority: core
+    level: proficient
+    sources:
+      - sd-aws-timeouts-retries-jitter
+      - sd-sre-handling-overload
+      - sd-sre-cascading-failures
+      - sd-sre-load-balancing-dc
+      - sd-redis-rate-limiting
+    assessment_criteria:
+      - objective: timeouts-retries
+        criterion: Configures timeouts and retries for a call chain and explains how retrying at every layer amplifies load.
+      - objective: rate-limit
+        criterion: "Implements a Redis-backed limiter and compares fixed window, sliding window and token bucket."
+      - objective: overload
+        criterion: Explains a cascading-failure scenario and names two mitigations with their cost.
+    applications:
+      - Calls to LLM providers and payment APIs
+      - Public endpoints
+  - id: distributed-data
+    name: "Replication, partitioning and consistency"
+    description: "Reasons about replication, partitioning and consistency models, and handles cross-service consistency without distributed transactions."
+    objectives:
+      - id: consistency-models
+        text: Explain strong versus eventual consistency and read-your-writes in user-facing terms.
+      - id: partitioning
+        text: Choose a partition key and recognise hot partitions.
+      - id: cross-service
+        text: Keep data consistent across services with outbox or saga-style compensation.
+    prerequisites:
+      - transactions-concurrency
+      - architecture-fundamentals
+      - data-store-selection
+    priority: important
+    level: working
+    sources:
+      - bk-jepsen-models
+      - bk-azure-data-partitioning
+      - bk-ddia-site
+      - bk-fowler-microservices
+      - sd-discord-trillions-messages
+    assessment_criteria:
+      - objective: consistency-models
+        criterion: "For a feature, identifies which reads need strong consistency and what a user sees under replica lag."
+      - objective: partitioning
+        criterion: "Proposes a partition key for a high-volume table and explains how it could create hot spots, citing a real case."
+      - objective: cross-service
+        criterion: Designs a multi-step order flow with compensating actions and explains why a distributed transaction is avoided.
+    applications:
+      - Scaling beyond one database
+      - System design deep dives
+  - id: mobile-backend-concerns
+    name: Mobile backend concerns
+    description: "Designs backends for mobile clients: offline-first sync, conflict handling, push notifications and API compatibility with old app versions."
+    objectives:
+      - id: offline-sync
+        text: Design offline-first sync with a local source of truth and conflict resolution.
+      - id: push
+        text: Deliver push notifications through a provider and keep device tokens valid.
+    prerequisites:
+      - api-robustness
+      - architecture-fundamentals
+    priority: important
+    level: working
+    sources:
+      - bk-android-offline-first
+      - bk-fcm-docs
+      - sd-weeebox-mobile-sd
+    assessment_criteria:
+      - objective: offline-sync
+        criterion: "Specifies the write strategy, sync trigger and conflict rule for an offline-capable feature."
+      - objective: push
+        criterion: "Describes and implements a push flow including token registration, refresh and removal of stale tokens."
+    applications:
+      - React Native apps with flaky connectivity
+  - id: performance-load-testing
+    name: Performance targets and load testing
+    description: "Sets numeric performance targets as percentiles and verifies them with the right type of load test, enforced in CI."
+    objectives:
+      - id: percentile-targets
+        text: Express targets as latency percentiles and error rates at a stated load.
+      - id: test-types
+        text: "Choose smoke, average-load, stress, soak or spike tests for a question."
+      - id: thresholds-ci
+        text: Fail a build when thresholds are missed.
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: proficient
+    sources:
+      - sd-k6-thresholds
+      - sd-k6-test-types
+      - sd-sre-slo
+      - fe-k6-thresholds
+    assessment_criteria:
+      - objective: percentile-targets
+        criterion: Writes a target such as p95 under X ms at Y rps with error rate under Z percent and explains why averages are misleading.
+      - objective: test-types
+        criterion: Matches each of four questions to a test type and runs one with a k6 script.
+      - objective: thresholds-ci
+        criterion: Shows a CI job that runs a load test with thresholds and fails on a regression.
+    applications:
+      - "Every portfolio project's numeric target"
+  - id: observability
+    name: "Logs, metrics and traces"
+    description: "Instruments services with structured logs, metrics and distributed traces using vendor-neutral OpenTelemetry concepts, and uses them to diagnose problems."
+    objectives:
+      - id: signals
+        text: "Explain what logs, metrics and traces each answer and when to use which."
+      - id: instrument
+        text: "Emit structured logs with trace correlation, metrics with bounded cardinality, and traces propagated across services."
+      - id: golden-signals
+        text: "Monitor latency, traffic, errors and saturation."
+    prerequisites:
+      - architecture-fundamentals
+    priority: core
+    level: proficient
+    sources:
+      - ob-otel-signals
+      - ob-otel-logs
+      - ob-otel-metrics
+      - ob-otel-context-propagation
+      - ob-sre-book-monitoring
+    assessment_criteria:
+      - objective: signals
+        criterion: "For an intermittent-slowness incident, states which signal localises the slow span and why error logs alone do not."
+      - objective: instrument
+        criterion: Shows a request traced across at least two components with correlated logs and a latency histogram.
+      - objective: golden-signals
+        criterion: Builds a dashboard of the four golden signals for one service.
+    applications:
+      - Debugging production issues in every project
+  - id: slo-alerting
+    name: SLOs and alerting
+    description: Defines SLIs and SLOs with error budgets and alerts on symptoms with burn-rate alerts rather than causes.
+    objectives:
+      - id: define-slo
+        text: Define user-centred SLIs and SLOs with an error budget.
+      - id: burn-rate
+        text: Design multiwindow burn-rate alerts.
+    prerequisites:
+      - observability
+      - performance-load-testing
+    priority: important
+    level: working
+    sources:
+      - ob-sre-book-slo
+      - ob-sre-workbook-slo-alerting
+      - sd-sre-slo
+    assessment_criteria:
+      - objective: define-slo
+        criterion: Writes SLOs for one service with measurement method and error budget.
+      - objective: burn-rate
+        criterion: "Explains why a burn-rate alert beats a static threshold on precision and detection time, and configures one."
+    applications:
+      - Operating a launched product
+  - id: product-analytics
+    name: Product analytics and event design
+    description: "Designs a tracking plan from business goals with consistent event naming and properties, and uses it to measure product outcomes."
+    objectives:
+      - id: tracking-plan
+        text: Derive a tracking plan from goals and key metrics.
+      - id: analyse
+        text: Answer a product question with funnels or retention from events.
+    prerequisites: []
+    priority: important
+    level: working
+    sources:
+      - ob-posthog-analytics-bp
+      - ob-amplitude-data-planning
+    assessment_criteria:
+      - objective: tracking-plan
+        criterion: "Writes a tracking plan with named events, properties and the metric each one serves."
+      - objective: analyse
+        criterion: Builds a funnel or retention view and draws a decision from it.
+    applications:
+      - Solo product launch
+      - Measuring AI feature adoption
+  - id: containers-config
+    name: Containers and configuration
+    description: Packages services as container images with config and secrets supplied by the environment.
+    objectives:
+      - id: images
+        text: "Write a Dockerfile, build, tag and push an image to a registry."
+      - id: config
+        text: Separate per-environment config and secrets from code.
+    prerequisites:
+      - architecture-fundamentals
+    priority: core
+    level: working
+    sources:
+      - ob-docker-what-is-container
+      - ob-12factor-config
+      - bk-twelve-factor
+    assessment_criteria:
+      - objective: images
+        criterion: "Produces a small, reproducible image for a service and runs it locally with Compose alongside Postgres."
+      - objective: config
+        criterion: Shows the same image running in two environments with different config and no secrets baked into the image.
+    applications:
+      - Every deployed project
+  - id: ci-cd
+    name: CI/CD pipelines
+    description: "Builds pipelines that test, build and deploy automatically, authenticating to the cloud without long-lived secrets."
+    objectives:
+      - id: pipeline
+        text: "Write a pipeline that runs tests, builds an image and deploys on merge."
+      - id: oidc
+        text: Authenticate CI to a cloud provider with OIDC instead of stored keys.
+    prerequisites:
+      - containers-config
+      - backend-testing
+    priority: core
+    level: working
+    sources:
+      - ob-gh-actions-understand
+      - ob-gh-actions-oidc
+      - ob-gh-actions-secrets
+    assessment_criteria:
+      - objective: pipeline
+        criterion: "Shows a working workflow with test, build and deploy stages and a failing test blocking deploy."
+      - objective: oidc
+        criterion: Configures OIDC federation for deploys and explains why it is safer than static credentials.
+    applications:
+      - Every portfolio project
+  - id: cloud-deployment
+    name: Deploying on a managed cloud platform
+    description: "Deploys and operates containerised services on AWS or GCP managed platforms with a managed database, networking, domains and cost awareness."
+    objectives:
+      - id: deploy
+        text: "Deploy a container with a managed database, HTTPS domain and environment config."
+      - id: platform-choice
+        text: Compare managed container options on AWS and GCP for a solo builder.
+      - id: well-architected
+        text: Review a deployment against well-architected pillars.
+    prerequisites:
+      - containers-config
+    priority: core
+    level: working
+    sources:
+      - ob-gcp-cloud-run-overview
+      - ob-aws-ecs-fargate
+      - ob-aws-ecs-express-mode
+      - ob-aws-apprunner-availability
+      - ob-aws-well-architected
+      - ob-gcp-well-architected
+    assessment_criteria:
+      - objective: deploy
+        criterion: "Has a service publicly reachable over HTTPS backed by a managed Postgres, deployed from CI."
+      - objective: platform-choice
+        criterion: "Compares Cloud Run and ECS (Fargate or Express Mode) on operational surface, scaling to zero, cold starts and cost."
+      - objective: well-architected
+        criterion: "Lists one concrete risk and fix per pillar for a deployed project, including cost."
+    applications:
+      - Every portfolio project
+      - Solo product
+  - id: infrastructure-as-code
+    name: Infrastructure as code
+    description: Declares cloud infrastructure as code so environments are reproducible and reviewed.
+    objectives:
+      - id: declare
+        text: "Define a service, database and secrets for one environment with Terraform or OpenTofu."
+    prerequisites:
+      - cloud-deployment
+    priority: supplementary
+    level: working
+    sources:
+      - ob-terraform-intro
+      - ob-opentofu-intro
+    assessment_criteria:
+      - objective: declare
+        criterion: "Recreates an environment from code with plan and apply, with state stored remotely."
+    applications:
+      - Staging and production parity
+  - id: llm-integration
+    name: LLM API integration
+    description: "Integrates LLMs into products: messages, tokens, streaming, prompting, structured output with schema validation, error handling, and cost and latency control."
+    objectives:
+      - id: api-basics
+        text: "Call an LLM API with streaming, retries and token and cost accounting."
+      - id: prompting
+        text: "Write and iterate prompts with clear instructions, examples and output format."
+      - id: structured-output
+        text: Get structured output that is validated against a schema.
+    prerequisites:
+      - http-api-design
+    priority: core
+    level: proficient
+    sources:
+      - ob-huyen-aie-book-repo
+      - ob-openai-structured-outputs
+      - ob-claude-tool-use-docs
+    assessment_criteria:
+      - objective: api-basics
+        criterion: "Builds an endpoint that streams a model response to a UI, handles provider errors and logs tokens and cost per request."
+      - objective: prompting
+        criterion: Improves a prompt against a small set of test inputs and records what changed and why.
+      - objective: structured-output
+        criterion: Extracts typed data with schema-constrained output and rejects or repairs invalid responses in code.
+    applications:
+      - "Chat, extraction and classification features"
+  - id: ai-evaluation
+    name: Evaluating LLM features
+    description: "Measures LLM feature quality with success criteria, error analysis, test sets, code and LLM-judge graders calibrated against humans, and regression evals in CI."
+    objectives:
+      - id: criteria-dataset
+        text: Define measurable success criteria and build a representative test set.
+      - id: error-analysis
+        text: Review traces and categorise failure modes.
+      - id: graders
+        text: "Use code assertions and LLM judges, and validate judges against human labels."
+      - id: regression
+        text: Run evals as a regression suite on each prompt or model change.
+    prerequisites:
+      - llm-integration
+    priority: core
+    level: proficient
+    sources:
+      - ob-claude-develop-tests
+      - iv-hamel-your-ai-needs-evals
+      - iv-hamel-field-guide
+      - iv-eugeneyan-llm-evaluators
+      - iv-zheng-2023-llm-as-judge
+      - iv-openai-eval-best-practices
+    assessment_criteria:
+      - objective: criteria-dataset
+        criterion: Writes criteria for one feature and a test set with edge cases and held-out data.
+      - objective: error-analysis
+        criterion: Reviews at least 50 traces and produces a failure taxonomy with counts that drives the next change.
+      - objective: graders
+        criterion: "Builds a binary LLM judge, reports precision and recall or kappa against human labels, and names known judge biases."
+      - objective: regression
+        criterion: Shows a CI job that runs evals and blocks a change that lowers the pass rate.
+    applications:
+      - Any shipped AI feature
+      - Applied AI interviews
+  - id: retrieval-rag
+    name: Retrieval and RAG
+    description: "Builds retrieval-augmented generation with embeddings and vector search, and explains when retrieval beats putting everything in the prompt."
+    objectives:
+      - id: why-rag
+        text: Explain why and when to use retrieval instead of a long prompt.
+      - id: pipeline
+        text: "Build chunking, embedding, vector search and grounded generation over a corpus."
+      - id: measure
+        text: Measure retrieval and answer quality separately.
+    prerequisites:
+      - llm-integration
+      - sql-querying
+      - ai-evaluation
+    priority: core
+    level: proficient
+    sources:
+      - ob-lewis-2020-rag
+      - ob-openai-embeddings
+      - ob-pgvector-readme
+    assessment_criteria:
+      - objective: why-rag
+        criterion: "Explains RAG with reference to context limits, cost, latency and freshness, and names cases where it is unnecessary."
+      - objective: pipeline
+        criterion: Builds a RAG pipeline on Postgres with pgvector that answers with citations.
+      - objective: measure
+        criterion: Reports a retrieval metric and an answer-quality metric on a test set and improves one of them.
+    applications:
+      - Support assistant over docs
+      - Search over user content
+  - id: agents-tool-use
+    name: Tool use and agents
+    description: "Builds LLM workflows and agents with tool calling, choosing the simplest pattern that works and bounding cost and risk."
+    objectives:
+      - id: tool-calling
+        text: Implement a tool-calling loop with schema-defined tools.
+      - id: workflow-vs-agent
+        text: Choose between a fixed workflow and an autonomous agent.
+      - id: bounded-agent
+        text: "Bound an agent's steps, cost and permissions and evaluate it."
+    prerequisites:
+      - llm-integration
+      - ai-evaluation
+    priority: important
+    level: proficient
+    sources:
+      - ob-claude-tool-use-docs
+      - ob-anthropic-effective-agents
+      - ob-yao-2022-react
+      - ob-schick-2023-toolformer
+    assessment_criteria:
+      - objective: tool-calling
+        criterion: "Builds a loop where the model calls at least two tools, the app executes them and returns results, with errors handled."
+      - objective: workflow-vs-agent
+        criterion: "For a task, picks a workflow pattern (chaining, routing, parallelisation, orchestrator-workers, evaluator-optimizer) or an agent and justifies it."
+      - objective: bounded-agent
+        criterion: "Shows step and cost limits, least-privilege tools and an eval of task success rate."
+    applications:
+      - AI-first product features
+      - FDE customer integrations
+  - id: llm-app-security
+    name: LLM application security
+    description: "Protects LLM features against prompt injection, data leakage, improper output handling and excessive agency."
+    objectives:
+      - id: threats
+        text: Identify OWASP LLM Top 10 risks in a feature design and mitigate them.
+    prerequisites:
+      - llm-integration
+      - app-security-baseline
+    priority: important
+    level: working
+    sources:
+      - ob-owasp-llm-top10
+    assessment_criteria:
+      - objective: threats
+        criterion: "Threat-models a RAG or agent feature, naming at least three LLM Top 10 risks with concrete mitigations such as output validation and tool permission limits."
+    applications:
+      - Any AI feature exposed to user input
+  - id: ai-production-quality
+    name: AI features in production
+    description: "Measures an AI feature end to end in production: online quality signals, LLM traces, latency including time to first token, cost per request, and frontend metrics."
+    objectives:
+      - id: scorecard
+        text: "Define and report a scorecard joining offline eval quality, system health and user-facing metrics."
+      - id: online-signals
+        text: Collect online feedback and traces and feed them back into the eval set.
+    prerequisites:
+      - ai-evaluation
+      - observability
+      - performance-load-testing
+    priority: important
+    level: proficient
+    sources:
+      - iv-openai-eval-best-practices
+      - iv-google-sre-monitoring
+      - iv-webdev-core-web-vitals
+      - iv-hamel-your-ai-needs-evals
+    assessment_criteria:
+      - objective: scorecard
+        criterion: "Publishes a scorecard for a shipped AI feature with eval pass rate, p95 latency, cost per request and a Core Web Vital, all measured."
+      - objective: online-signals
+        criterion: Shows production traces sampled into the test set and a change justified by them.
+    applications:
+      - The AI capstone project
+  - id: senior-frontend-depth
+    name: Senior frontend and React Native depth
+    description: "Diagnoses and fixes web and React Native performance with profiling tools and field metrics, structures state and effects soundly, and meets accessibility standards."
+    objectives:
+      - id: profiling
+        text: Profile a web or React Native app and fix a measured bottleneck.
+      - id: state-effects
+        text: Remove unnecessary effects and structure data fetching and state.
+      - id: a11y
+        text: Audit and fix accessibility against WCAG 2.2.
+    prerequisites: []
+    priority: important
+    level: proficient
+    sources:
+      - fe-react-profiler-ref
+      - fe-react-compiler-docs
+      - fe-react-compiler-v1-blog
+      - fe-react-you-might-not-need-effect
+      - fe-rn-performance-overview
+      - fe-rn-profiling
+      - fe-webdev-core-web-vitals
+      - fe-wcag22-whats-new
+    assessment_criteria:
+      - objective: profiling
+        criterion: "Produces a before-and-after profile (React Profiler, RN profiling tools or field CWV) showing a measured improvement."
+      - objective: state-effects
+        criterion: "Refactors a component with derived state in effects into a simpler, correct version and explains the React Compiler's role."
+      - objective: a11y
+        criterion: "Audits a screen, fixes at least three WCAG 2.2 issues and names the success criteria."
+    applications:
+      - Portfolio frontends
+      - Frontend system design rounds
+  - id: system-design-interview
+    name: Backend system design interviews
+    description: "Runs a system design interview end to end with a repeatable method: requirements, entities and API, high-level design, deep dives and trade-offs, at senior depth."
+    objectives:
+      - id: method
+        text: Apply a fixed delivery framework within 45 minutes.
+      - id: trade-offs
+        text: Justify choices and estimates and identify bottlenecks.
+      - id: canonical-problems
+        text: "Solve the canonical problems (URL shortener, feed, chat, rate limiter, notification system and similar)."
+    prerequisites:
+      - caching
+      - async-processing
+      - resilience-patterns
+      - distributed-data
+      - indexing-query-plans
+    priority: core
+    level: proficient
+    sources:
+      - sd-hellointerview-delivery
+      - sd-hellointerview-intro
+      - sd-bytebytego-sdi-framework
+      - sd-sdp-donnemartin
+      - iv-hellointerview-sysdesign-intro
+    assessment_criteria:
+      - objective: method
+        criterion: "Completes a canonical problem in a timed mock covering requirements, API, data model, high-level design and two deep dives."
+      - objective: trade-offs
+        criterion: Defends at least three design decisions against alternatives and uses rough capacity numbers where they change a decision.
+      - objective: canonical-problems
+        criterion: Passes rubric-scored mocks on at least five canonical problems.
+    applications:
+      - Senior full-stack interviews
+  - id: client-system-design
+    name: Frontend and mobile system design
+    description: "Designs client applications in system design rounds: architecture, data model, API with the server, and optimisations for web and mobile."
+    objectives:
+      - id: radio
+        text: Apply the RADIO framework to a frontend design problem.
+      - id: mobile-design
+        text: "Design a mobile client with offline, caching and pagination concerns."
+    prerequisites:
+      - architecture-fundamentals
+      - mobile-backend-concerns
+      - senior-frontend-depth
+    priority: important
+    level: proficient
+    sources:
+      - sd-feih-frontend-sd
+      - sd-weeebox-mobile-sd
+    assessment_criteria:
+      - objective: radio
+        criterion: "Completes a timed frontend design (for example a news feed or autocomplete) covering requirements, architecture, data model, interface and optimisations."
+      - objective: mobile-design
+        criterion: "Completes a mobile design mock that addresses offline behaviour, pagination and push."
+    applications:
+      - Full-stack and mobile interviews
+  - id: coding-interview
+    name: Algorithmic coding interviews
+    description: "Solves data-structure and algorithm problems under time pressure using common patterns and a clarify, brute-force, optimise, code, test routine."
+    objectives:
+      - id: patterns
+        text: "Recognise and apply core patterns (hash maps, two pointers, sliding window, stacks, binary search, BFS/DFS, heaps, intervals, dynamic programming)."
+      - id: method
+        text: Follow a communicative interview routine with complexity analysis and testing.
+    prerequisites: []
+    priority: core
+    level: proficient
+    sources:
+      - iv-tih-coding-interview-prep
+      - iv-tih-study-cheatsheet
+      - iv-tih-coding-techniques
+      - iv-grokking-coding-interview
+      - iv-interviewingio-leetcode-data
+    assessment_criteria:
+      - objective: patterns
+        criterion: Solves unseen medium problems from each core pattern within 30-40 minutes.
+      - objective: method
+        criterion: "In a mock, states a brute force, optimises with stated complexity and tests with edge cases while explaining aloud."
+    applications:
+      - Coding screens and onsite rounds
+  - id: practical-coding
+    name: Practical coding in unfamiliar codebases
+    description: "Debugs, extends and optimises an unfamiliar multi-file codebase under time pressure, including AI-assisted formats where allowed."
+    objectives:
+      - id: navigate-extend
+        text: "Navigate an unfamiliar codebase, fix a bug and add a feature with tests."
+      - id: ai-assisted
+        text: Use an AI assistant productively and verifiably where the interview allows it.
+    prerequisites:
+      - backend-testing
+    priority: important
+    level: proficient
+    sources:
+      - iv-hellointerview-meta-ai-coding
+      - iv-interviewingio-meta-ai-coding
+      - iv-ashby-staff-product-eng-yc
+      - iv-aced-palantir-fde-guide
+    assessment_criteria:
+      - objective: navigate-extend
+        criterion: "In a 60-minute exercise on an unfamiliar repo, fixes a bug and ships a tested feature."
+      - objective: ai-assisted
+        criterion: "Completes an AI-assisted exercise while verifying generated code with tests, and states the company's AI policy beforehand."
+    applications:
+      - Practical and AI-enabled coding rounds
+      - FDE interviews
+  - id: behavioral-interview
+    name: Behavioral interviews
+    description: "Answers behavioral questions with structured STAR stories that show ownership, ambiguity handling, conflict and impact at senior scope."
+    objectives:
+      - id: story-bank
+        text: Build a bank of STAR stories mapped to senior competencies.
+      - id: delivery
+        text: Deliver concise answers under follow-up questions.
+    prerequisites: []
+    priority: core
+    level: working
+    sources:
+      - iv-tih-behavioral
+      - iv-mit-capd-star
+      - fe-dropbox-career-framework
+      - fe-gitlab-frontend-job-family
+    assessment_criteria:
+      - objective: story-bank
+        criterion: "Writes at least five STAR stories, each with own actions in I-statements and a measurable result, mapped to ladder themes."
+      - objective: delivery
+        criterion: "In a mock, answers three behavioral questions in about two to three minutes each and handles follow-ups."
+    applications:
+      - Every interview loop
