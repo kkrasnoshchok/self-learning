@@ -1,0 +1,45 @@
+schema_version: 1
+id: lesson-001
+program: fullstack-ai-engineer
+lesson: 1
+status: active
+created: "2026-12-02T20:17:35Z"
+updated: "2026-12-02T22:08:22Z"
+curriculum:
+  mode: pinned
+  revision: 2
+  sha256: 728fa3b1942578541fbb96fed550e27218555c0d6f09787bb6fb20c32158e2a9
+  snapshot: design/curriculum/versions/r002.yaml
+selection:
+  mode: auto
+  reason: "next uncovered objective in curriculum order (module `m01-sql`); prerequisites: none; learner reports prior experience here: self-reported, NOT demonstrated; verify before skipping"
+  kind: new
+objectives:
+  - "sql-querying:joins-aggregates"
+competencies:
+  - sql-querying
+outcomes:
+  - "Write multi-table queries with joins, aggregates and filtering on groups."
+  - "Without an ORM, writes a query such as top-N users by order total in a date window that returns correct results on a test dataset."
+materials:
+  - source: bk-pg-tutorial
+    use: primary
+    status_at_plan: inspected
+  - source: bk-cmu-15445-f25
+    use: supplementary
+    status_at_plan: inspected
+history:
+  - ts: "2026-12-02T20:17:35Z"
+    to: planned
+    note: planned
+  - ts: "2026-12-02T20:17:35Z"
+    from: planned
+    to: active
+    note: started
+started: "2026-12-02T20:17:35Z"
+notes:
+  attempts:
+    - objective: "sql-querying:joins-aggregates"
+      task: Initial query for users and total order amounts
+      assistance: none
+      result: partial

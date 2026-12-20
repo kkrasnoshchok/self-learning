@@ -1,0 +1,249 @@
+schema_version: 1
+id: fullstack-ai-engineer
+status: approved
+revision: 4
+created: 2026-11-29
+basis:
+  onboarding_revision: 4
+outcomes:
+  - id: outcome-1
+    text: Design and build backend services and APIs for web and mobile clients
+  - id: outcome-2
+    text: "Model data and work with databases in depth (schema design, queries, indexing, transactions, consistency)"
+  - id: outcome-3
+    text: Design system architecture for web and mobile products and reason about trade-offs
+  - id: outcome-4
+    text: "Scale products and keep them reliable (caching, queues, load, failure handling)"
+  - id: outcome-5
+    text: "Instrument products with logging, monitoring, tracing and product analytics"
+  - id: outcome-6
+    text: "Deploy and operate products in production (infrastructure, CI/CD, environments)"
+  - id: outcome-7
+    text: "Integrate an AI layer into products (LLM features, retrieval, agents, evaluation)"
+  - id: outcome-8
+    text: Pass senior-level full-stack and system design interviews
+  - id: outcome-9
+    text: "Portfolio projects built during the program, drawing on the learner's own product ideas"
+  - id: outcome-10
+    text: "At least one end-to-end product the learner can build alone, optionally AI-first"
+questions:
+  - id: q-backend-api
+    text: "What competencies define senior-level backend service and API design for web and mobile clients (REST/GraphQL/RPC, auth, validation, versioning, idempotency, pagination, error contracts, real-time delivery via WebSockets/SSE) and a backend testing strategy (unit, integration, contract, test databases)?"
+    outcomes:
+      - outcome-1
+      - outcome-3
+    priority: high
+  - id: q-databases
+    text: "What relational database knowledge (hand-written SQL, schema design, normalization, indexing internals, query plans, transactions, isolation, locking, migrations) is expected of a senior full-stack engineer, in what prerequisite order, and when do non-relational stores (key-value, document, search, object storage) fit better?"
+    outcomes:
+      - outcome-2
+    priority: high
+  - id: q-architecture
+    text: "Which system architecture concepts and trade-offs (monolith vs services, statelessness, sync vs async, consistency models, data partitioning, mobile-specific concerns like offline sync and push) should a full-stack product engineer master?"
+    outcomes:
+      - outcome-3
+      - outcome-8
+    priority: high
+  - id: q-system-design
+    text: "What method (requirements, back-of-envelope estimation, API and data model, high-level design, deep dives, bottlenecks and trade-offs), canonical problems and grading rubrics define senior system design for backend, frontend and mobile, and how is it practised effectively?"
+    outcomes:
+      - outcome-3
+      - outcome-8
+    priority: high
+  - id: q-security
+    text: "What application security knowledge must a solo full-stack engineer apply (authentication and authorization, OWASP Top 10, secrets management, dependency risk, personal-data protection and privacy rules such as GDPR)?"
+    outcomes:
+      - outcome-1
+      - outcome-6
+      - outcome-10
+    priority: high
+  - id: q-scaling-reliability
+    text: "What are the core practices for scaling and reliability (caching and invalidation, queues and background workers, load balancing, rate limiting, retries/timeouts/backoff, failure handling) and how are they measured with load tests and numeric targets?"
+    outcomes:
+      - outcome-4
+    priority: high
+  - id: q-observability
+    text: "What does production-grade observability require (structured logging, metrics, distributed tracing, SLOs/alerting, product analytics and event design), and which open standards and tools are current?"
+    outcomes:
+      - outcome-5
+    priority: high
+  - id: q-deploy-ops
+    text: "What minimum cloud infrastructure, containerization, CI/CD, environment and infrastructure-as-code knowledge lets a solo engineer deploy and operate products on AWS or GCP?"
+    outcomes:
+      - outcome-6
+      - outcome-10
+    priority: high
+  - id: q-applied-ai
+    text: "What competencies make up applied AI engineering in products (LLM API integration, prompting, structured output, RAG and retrieval, embeddings and vector search, agents and tool use, evaluation, cost/latency, safety), and how are they ordered?"
+    outcomes:
+      - outcome-7
+      - outcome-10
+    priority: high
+  - id: q-ai-evals
+    text: "How do practitioners measure AI feature quality end to end (golden datasets, metrics, LLM-as-judge and other graders, regression evals, online metrics) alongside frontend and backend performance metrics?"
+    outcomes:
+      - outcome-7
+    priority: medium
+  - id: q-interviews
+    text: "What do current mid/senior full-stack and system design interview loops, and later applied AI / FDE interview loops, assess, and what evidence of preparedness do they look for?"
+    outcomes:
+      - outcome-8
+    priority: high
+  - id: q-coding-interview
+    text: "What do the coding and behavioral stages of senior full-stack and applied AI interview loops assess (data structures, algorithm patterns, practical coding, behavioral frameworks), and what practice volume and method are effective?"
+    outcomes:
+      - outcome-8
+    priority: high
+  - id: q-frontend-mobile-senior
+    text: "What separates senior from mid-level depth in web and React Native frontend (performance profiling, rendering, state and data-fetching architecture, accessibility, testing) given the learner is already strong there?"
+    outcomes:
+      - outcome-3
+      - outcome-8
+    priority: medium
+  - id: q-portfolio-projects
+    text: "Which project designs best build and demonstrate these competencies under 2.5 hours a week (scope, stack, measurable targets such as p95 latency at a given rps), and how should five portfolio projects be sequenced toward a solo, possibly AI-first product?"
+    outcomes:
+      - outcome-9
+      - outcome-10
+    priority: high
+  - id: q-learning-sequence
+    text: "Given about 2.5 hours a week and no deadline, what sequencing and per-topic time estimates are realistic for a deep program, and which topics can be deprioritized without hurting the stated goals?"
+    outcomes:
+      - outcome-9
+      - outcome-10
+    priority: medium
+source_categories:
+  - id: official-docs
+    type: official-docs
+    purpose: "Authoritative behavior of core technologies: PostgreSQL, Node.js, Redis, OpenTelemetry, Docker, AWS/GCP, major LLM provider APIs."
+    min_sources: 6
+  - id: textbooks
+    type: textbook
+    purpose: "Foundational depth on data systems, databases and distributed design (for example data-intensive application design, database internals, SRE books)."
+    min_sources: 3
+  - id: papers
+    type: paper
+    purpose: "Primary sources for retrieval-augmented generation, agents and LLM evaluation methods."
+    min_sources: 2
+  - id: courses
+    type: course
+    purpose: "Structured course material for databases, system design and applied LLM engineering, used for sequencing and exercises, not as the sole backbone."
+    min_sources: 3
+  - id: competency-frameworks
+    type: competency-framework
+    purpose: Published engineering career ladders or skill frameworks that define senior full-stack and AI engineer expectations.
+    min_sources: 2
+  - id: job-postings
+    type: job-posting
+    purpose: "Current senior full-stack, applied AI and FDE postings to ground which skills employers actually require."
+    min_sources: 5
+  - id: industry-practice
+    type: industry-practice
+    purpose: "Engineering blogs and practitioner guides on caching, queues, observability, deployment and AI evals in production."
+    min_sources: 4
+  - id: case-studies
+    type: case-study
+    purpose: Real system design write-ups and postmortems showing trade-offs and failure modes at scale.
+    min_sources: 3
+  - id: interview-guides
+    type: expert-article
+    purpose: Credible descriptions of senior full-stack and system design interview formats and rubrics.
+    min_sources: 3
+  - id: projects
+    type: project
+    purpose: Reference open-source projects or project briefs suitable as portfolio templates with measurable targets.
+    min_sources: 3
+quality_criteria:
+  - id: authority
+    text: "Author or publisher is accountable for the subject (standards body, maintainer, institution, practitioner with a track record)."
+  - id: primary-over-secondary
+    text: Primary or official material is preferred to summaries of it.
+  - id: recency
+    text: "Publication or update date is known and recent enough for the subject's rate of change."
+  - id: corroboration
+    text: Load-bearing claims are supported by at least two independent sources.
+  - id: relevance
+    text: Content bears directly on a stated research question and learner outcome.
+  - id: transparency
+    text: "Method, evidence and limitations are stated; opinion is labelled as opinion."
+gaps:
+  - id: gap-cloud-choice
+    text: "Whether AWS or GCP better fits the learner's goals (job market vs solo product cost and simplicity) is undecided."
+  - id: gap-learner-product-ideas
+    text: "The learner's own product ideas, which projects should draw on, are not yet recorded in detail."
+  - id: gap-interview-target
+    text: "Target companies, region and interview timeline are unknown, so interview emphasis cannot yet be weighted."
+  - id: gap-mobile-backend
+    text: "Which mobile-specific backend concerns (offline sync, push, app release pipeline) matter for the learner's intended products is unknown."
+  - id: gap-unverified-skills
+    text: "Self-reported backend skills (Node, Express, NestJS, Prisma, CI/CD) have no diagnostic evidence yet; their real level is unknown."
+  - id: gap-coding-level
+    text: "The learner's level in data structures and algorithms has no diagnostic evidence; coding-interview readiness is unknown."
+  - id: gap-time-realism
+    text: "No evidence yet on how many hours deep coverage of each area needs; the overall timeline at 2.5 h/week is unknown."
+tasks:
+  - id: t-backend-api
+    question: q-backend-api
+    category: industry-practice
+    description: "Collect API design guides from accountable publishers and framework docs; extract recurring senior-level competencies."
+  - id: t-databases
+    question: q-databases
+    category: official-docs
+    description: "Inspect PostgreSQL documentation (SQL, indexes, EXPLAIN, MVCC, isolation, locking) plus one database textbook to derive a prerequisite-ordered topic list."
+  - id: t-architecture
+    question: q-architecture
+    category: textbooks
+    description: Identify authoritative texts on data-intensive and distributed system design and list the architecture concepts and trade-offs they treat as core.
+  - id: t-system-design
+    question: q-system-design
+    category: interview-guides
+    description: "Compare system design textbooks and interview guides with real architecture case studies; extract the step-by-step method, a set of canonical backend, frontend and mobile problems, and rubric criteria."
+  - id: t-security
+    question: q-security
+    category: official-docs
+    description: "Inspect OWASP material (Top 10, ASVS, cheat sheets) and provider docs on auth and secrets; add one source on privacy obligations such as GDPR; derive a minimum security skill set."
+  - id: t-scaling-reliability
+    question: q-scaling-reliability
+    category: case-studies
+    description: "Find case studies and practitioner guides on caching, queues, retries and load testing; note how numeric targets (p95, rps) are set and measured."
+  - id: t-observability
+    question: q-observability
+    category: official-docs
+    description: "Inspect OpenTelemetry docs and SRE material on SLOs and alerting; add one source on product analytics event design."
+  - id: t-deploy-ops
+    question: q-deploy-ops
+    category: official-docs
+    description: "Survey AWS and GCP getting-started and well-architected material, Docker docs and CI/CD docs to define a minimum solo-deployment skill set."
+  - id: t-applied-ai
+    question: q-applied-ai
+    category: papers
+    description: "Inspect primary papers and provider docs on RAG, embeddings, tool use and agents; derive an ordered applied-AI competency list."
+  - id: t-ai-evals
+    question: q-ai-evals
+    category: industry-practice
+    description: "Find practitioner guides on LLM evaluation (datasets, graders, regression testing, online metrics) and corroborate with at least one paper."
+  - id: t-interviews
+    question: q-interviews
+    category: job-postings
+    description: "Sample current senior full-stack, applied AI and FDE postings and interview-format guides; tabulate required skills and interview stages."
+  - id: t-coding-interview
+    question: q-coding-interview
+    category: interview-guides
+    description: "Compare interview guides and company interview pages on coding and behavioral stages; extract the core algorithm patterns, practice approach and behavioral answer structure."
+  - id: t-frontend-mobile-senior
+    question: q-frontend-mobile-senior
+    category: competency-frameworks
+    description: Compare published engineering ladders and React / React Native performance docs to define senior frontend and mobile expectations.
+  - id: t-portfolio-projects
+    question: q-portfolio-projects
+    category: projects
+    description: "Find reference projects and project briefs that exercise backend, database, observability, CI/CD and load testing; assess fit for 2.5 h/week."
+  - id: t-learning-sequence
+    question: q-learning-sequence
+    category: courses
+    description: "Compare the structure and stated hours of reputable courses in databases, system design and LLM engineering to estimate realistic sequencing and time."
+approval:
+  revision: 4
+  date: 2026-12-01
+  statement: "Yes, approved"
+  content_sha256: b8c8b40c9bcf2c9098a8ac9f26a4c5a3c63ed891901d278c4cb24bf531c735d9

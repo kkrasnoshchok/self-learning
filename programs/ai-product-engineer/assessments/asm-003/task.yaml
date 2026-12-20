@@ -1,0 +1,52 @@
+schema_version: 1
+id: asm-003
+type: application
+competency: locking-and-constraints
+difficulty: medium
+title: "Conference workshop registration: fix the oversell and the seat-switch deadlock"
+prompt: "A conference app (PostgreSQL, default Read Committed, TypeScript + Prisma) lets attendees register for\nhands-on workshops with limited seats. Table: workshops(id bigint primary key, seats_left int not null).\nThe registration endpoint currently does this inside one transaction:\n\n  // registerForWorkshop(workshopId, attendeeId)\n  await prisma.$transaction(async (tx) => {\n    const [w] = await tx.$queryRaw`SELECT seats_left FROM workshops WHERE id = ${workshopId}`;\n    if (w.seats_left <= 0) throw new Error(\"SOLD_OUT\");\n    await tx.$executeRaw`UPDATE workshops SET seats_left = ${w.seats_left - 1} WHERE id = ${workshopId}`;\n    await tx.$executeRaw`INSERT INTO registrations (workshop_id, attendee_id) VALUES (${workshopId}, ${attendeeId})`;\n  });\n\nWorkshop 7 has seats_left = 1. Two attendees click \"Register\" at the same moment. Afterwards there are\ntwo registration rows for workshop 7 and seats_left = 0.\n\nThere is also a \"switch workshop\" endpoint. It gives back a seat in the old workshop and takes a seat in the\nnew one, in a single transaction: first it updates the OLD workshop row (seats_left + 1), then the NEW\nworkshop row (seats_left - 1). Answer the items below in your own words. Code can be short pseudocode or TS+SQL.\n"
+task_id: workshop-seats-locks-app-1
+objective: "locking-and-constraints:row-locks"
+items:
+  - id: q1-anomaly
+    prompt: "What is the name of the concurrency anomaly in registerForWorkshop? In one or two sentences, explain how two transactions end up with two registrations but seats_left = 0."
+  - id: q2-for-update
+    prompt: Rewrite registerForWorkshop with SELECT ... FOR UPDATE. Show where the sold-out check happens and what happens to the transaction when the workshop is sold out.
+  - id: q3-atomic-update
+    prompt: "Now give a different fix: one atomic conditional UPDATE statement with no separate read first. Write the statement, and say how the TypeScript code knows that the seat was NOT taken (sold out)."
+  - id: q4-what-blocks
+    prompt: "With your FOR UPDATE version, two requests for workshop 7 run at the same time. Which statement in the second request waits, what does it wait for, and until when? While it waits, does a dashboard query doing a plain SELECT seats_left FROM workshops WHERE id = 7 also wait? What value does the second request see after it gets the lock?"
+  - id: q5-two-rows
+    prompt: "Attendee X switches from workshop 7 to workshop 9 at the same moment that attendee Y switches from workshop 9 to workshop 7. Both use the switch endpoint (old row first, then new row). What can happen, and how does PostgreSQL react? Give a fix that the code should follow, and say what the app should do if PostgreSQL still aborts the transaction."
+  - id: q6-tradeoff
+    prompt: "A teammate says: 'Forget the locks, just run these transactions at Repeatable Read or Serializable.' Give one concrete trade-off between row locks and raising the isolation level. What happens to the losing transaction in each approach, and what must the app do about it?"
+program: ai-product-engineer
+lesson: 2
+rubric_sha256: e4650553210e0fbeb1e3cecd9612f2d959b3920b684b0ce5234cc301e1a196a5
+status: void
+created: "2026-11-10T16:14:21Z"
+updated: "2026-11-10T16:28:41Z"
+attempt:
+  assistance: none
+  hints: []
+history:
+  - ts: "2026-11-10T16:14:21Z"
+    to: issued
+  - ts: "2026-11-10T16:28:10Z"
+    to: submitted
+  - ts: "2026-11-10T16:28:41Z"
+    to: void
+    note: "Rubric bug: objective regexes lacked .* wrappers for the engine's fullmatch, so every objective check scored 0 regardless of the answer; tutor had also inserted '(deadlock)' into the learner's q5 text and a note into q3. Reissued with fixed patterns and verbatim answers."
+curriculum_revision: 2
+submission:
+  ts: "2026-11-10T16:28:10Z"
+  answer: ""
+  sha256: d3e8a493eb6fa20a33426a2f92011c72db263778a605479c2fd0fc265cb77fb3
+  responses:
+    q1-anomaly: "Аномалия называется Lost Update. Она происходит из-за того, что мы не блокируем значение sysLeft и не ждем, пока закончится транзакция, которая уже прочитала это значение или пытается его изменить.\n"
+    q2-for-update: "// registerForWorkshop(workshopId, attendeeId)\nawait prisma.$transaction(async (tx) => {\n  const [w] = await tx.$queryRaw`SELECT seats_left FROM workshops WHERE id = ${workshopId} FOR UPDATE`;\n  if (w.seats_left <= 0) throw new Error(\"SOLD_OUT\");\n  await tx.$executeRaw`UPDATE workshops SET seats_left = ${w.seats_left - 1} WHERE id = ${workshopId}`;\n  await tx.$executeRaw`INSERT INTO registrations (workshop_id, attendee_id) VALUES (${workshopId}, ${attendeeId})`;\n});\n"
+    q3-atomic-update: "[Learner asked what q3 meant; tutor restated the prompt wording only (no FOR UPDATE; one conditional UPDATE without a separate SELECT; how TS knows sold out). No content hint.]\nБлин, я забыл именно синтаксис, но насколько помню, есть в апдейте, можно указать where. Где пропишем какое-то условие. И если это условие не выполняется, возвращать какую-то ошибку.\n"
+    q4-what-blocks: "select seats left from workshops, то есть первый запрос на получение этих данных, он ждет. Мы идем дальше, понятно, потому что мы на момент, пока мы делаем запрос, мы не знаем, что кто-то делал транзакцию. Но как только кто-то делает транзакцию, мы это видим с помощью for update, мы возвращаемся и получаем новые данные в этом селекте. И внутри этого вопроса, если у нас нет for апдейта, он никак не ждет.\n"
+    q5-two-rows: "У нас, соответственно, происходит дедлог (deadlock). Пофиксить это можно тем, что мы сначала сортируем ID-шки одинаковым образом, и, соответственно, мы одинаковым образом их лочим. Все это пофиксит. И если все равно абортит транзакцию, то нужно сделать ретрай. Мне кажется.\n"
+    q6-tradeoff: "Мне кажется, что трейд-офф заключается в стоимости этого, что как будто бы вот это атомическое for update решение, оно более элегантное, оно не делает ретрай никакие, это быстрее, короче, меньше возни. Оно более элегантное это решение, мне кажется, конкретно для этого случая.\n"
+void_reason: "Rubric bug: objective regexes lacked .* wrappers for the engine's fullmatch, so every objective check scored 0 regardless of the answer; tutor had also inserted '(deadlock)' into the learner's q5 text and a note into q3. Reissued with fixed patterns and verbatim answers."

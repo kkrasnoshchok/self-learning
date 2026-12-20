@@ -1,0 +1,131 @@
+# Created by onboarding. `competencies` is a placeholder: the curriculum is authored next
+# (engine/protocol/05-program-authoring.md). `spec` is the approved specification.
+schema_version: 1
+id: fullstack-ai-engineer
+title: Fullstack AI Engineer
+goal: "Grow from a strong React / React Native / Next.js frontend engineer (5 years) into a universal senior full-stack engineer who understands and can build web and mobile products end to end (architecture, backend, databases, reliability, scaling, observability, analytics), then add an applied-AI layer, so that I can pass mid/senior full-stack interviews, later applied AI / AI product / FDE AI engineer interviews, and ultimately build my own (possibly AI-first) product solo."
+created: 2026-11-14
+status: active
+competencies:
+  - id: todo-first-competency
+    title: "TODO: name the first competency"
+    description: "TODO: observable description of what mastery looks like."
+    prerequisites: []
+mastery_policy:
+  ewma_alpha: 0.5
+  proficient_threshold: 0.7
+  mastered_threshold: 0.9
+  min_evidence: 2
+lesson_policy:
+  target_minutes: 45
+  history_lessons_in_context: 1
+  review_after_days: 14
+evidence_policy:
+  mode: strict
+  min_task_types: 2
+  min_retention_days: 3
+  require_transfer: false
+review_policy:
+  intervals:
+    - 1
+    - 3
+    - 7
+    - 14
+    - 30
+  max_per_day: 5
+  minutes_per_item: 5
+spec:
+  goal:
+    statement: "Grow from a strong React / React Native / Next.js frontend engineer (5 years) into a universal senior full-stack engineer who understands and can build web and mobile products end to end (architecture, backend, databases, reliability, scaling, observability, analytics), then add an applied-AI layer, so that I can pass mid/senior full-stack interviews, later applied AI / AI product / FDE AI engineer interviews, and ultimately build my own (possibly AI-first) product solo."
+    competency_outcomes:
+      - Design and build backend services and APIs for web and mobile clients
+      - "Model data and work with databases in depth (schema design, queries, indexing, transactions, consistency)"
+      - Design system architecture for web and mobile products and reason about trade-offs
+      - "Scale products and keep them reliable (caching, queues, load, failure handling)"
+      - "Instrument products with logging, monitoring, tracing and product analytics"
+      - "Deploy and operate products in production (infrastructure, CI/CD, environments)"
+      - "Integrate an AI layer into products (LLM features, retrieval, agents, evaluation)"
+      - Pass senior-level full-stack and system design interviews
+    practical_outcomes:
+      - "Portfolio projects built during the program, drawing on the learner's own product ideas"
+      - "At least one end-to-end product the learner can build alone, optionally AI-first"
+    motivation: "Job switch and career growth: move from frontend into senior full-stack and later applied AI / AI product / FDE roles, and gain the ability to build my own product."
+    applications:
+      - "Applying first for senior full-stack, tech lead, team lead and CTO roles that need end-to-end engineering expertise"
+      - "Applying later for applied AI engineer, AI product engineer and FDE AI engineer roles"
+      - Building my own product (possibly AI-first) end to end
+    success_criteria:
+      - "Pass all stages of a senior engineer interview loop (coding, system design, behavioral) for a full-stack role, later for an applied AI role"
+      - "Deploy 5 portfolio projects, each with a backend, database, logging/metrics, CI/CD and a load test with a stated numeric target (e.g. p95 latency under X ms at Y rps)"
+      - "Ship at least one AI project where quality is measured end to end: LLM evals plus measured frontend and backend metrics, not judged by eye"
+  profile:
+    prior_experience:
+      - "5 years of web and mobile frontend: React, React Native, Next.js (strong)"
+      - "Backend: Next.js API routes, Node, Express, NestJS"
+      - "Databases: Postgres via Prisma ORM, also Nexus; Firebase and Supabase lightly; hand-written SQL rarely"
+      - "Docker and CI/CD: basic understanding, has set up CI/CD before"
+      - "Cloud (AWS/GCP): none"
+      - "AI: has called LLM APIs and built chat features; no RAG, no agents"
+    knowledge_gaps:
+      - "Holistic, end-to-end system understanding"
+      - Backend depth
+      - Senior-level depth in mobile and frontend
+      - Hand-written SQL and database internals
+      - Cloud infrastructure (AWS/GCP)
+      - "Applied AI: RAG, agents, evaluation"
+    diagnostics:
+      - prompt: "SQL: top-5 users by order total in the last 30 days (join + aggregate + date filter)"
+        outcome: "Could not write it; no JOIN, GROUP BY or SUM. Self-reported: rarely writes SQL by hand"
+        assisted: false
+      - prompt: "Indexes: why an index speeds up WHERE email = ? on 10M rows and what it costs"
+        outcome: Did not know what an index is
+        assisted: false
+      - prompt: "Transactions: two concurrent debits on one balance"
+        outcome: "Partial: named the lost-update problem and isolation levels; did not mention row locks (SELECT FOR UPDATE), atomic UPDATE or optimistic locking"
+        assisted: false
+      - prompt: "Caching: stale user profile in Redis after a name change"
+        outcome: Did not know cache invalidation strategies
+        assisted: false
+      - prompt: "Async work: email + 5s avatar generation after sign-up"
+        outcome: "Answered from the client side (loading state, polling); no background job queue or worker concept on the backend"
+        assisted: false
+      - prompt: "Scaling: 3 instances behind a load balancer; in-memory sessions"
+        outcome: "Knew horizontal scaling in principle; did not identify statelessness or the shared-session problem"
+        assisted: false
+      - prompt: "Observability: logs vs metrics vs traces for intermittent slowness"
+        outcome: "Partial: good instinct to clarify the symptom; reasonable on metrics; confused traces with error logs"
+        assisted: false
+      - prompt: React Native list of 2000 items lags on scroll
+        outcome: "Solid: virtualization, memoization, heavy item render, heavy scroll handlers causing re-renders; did not name profiling tools"
+        assisted: false
+      - prompt: "RAG: what it is and why not put everything in the prompt"
+        outcome: "Partial: correct expansion and retrieval + LLM idea; did not cite context-window limits, cost or latency"
+        assisted: false
+      - prompt: "Evals: how to tell a new prompt version is better"
+        outcome: "Correct core idea: a golden dataset to measure against; no detail on metrics or graders"
+        assisted: false
+  constraints:
+    hours_per_week: 2.5
+    depth: deep
+    pace: intensive
+    deadline: none
+    preferred_methods:
+      - "Learn by building portfolio projects, using the learner's own product ideas, with theory alongside"
+    other:
+      - "hours_per_week counts lessons only (3 x 45 min); portfolio project work comes on top"
+      - "Depth goal: strong professional level, including database internals and distributed systems"
+  assumptions:
+    - "This program replaces the existing ai-product-engineer draft program; the learner wants nothing done with that program for now"
+    - "Full-stack competencies come first; the AI layer builds on them later in the program"
+    - "Voice-transcribed answers were read as: Docker and CI/CD basic, AWS/GCP none"
+  open_questions:
+    - id: deadline
+      text: Target dates for applying to senior full-stack / lead roles and later to AI roles. Learner wants to compute them once the curriculum exists.
+      blocking: false
+    - id: project-hours
+      text: Weekly hours for portfolio project work on top of lessons (needed to estimate timelines under the intensive pace).
+      blocking: false
+  approval:
+    revision: 4
+    date: 2026-11-29
+    statement: "Да, утверждаю"

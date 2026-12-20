@@ -1,0 +1,191 @@
+# DERIVED STATE - rebuilt from logs/lessons by `python3 scripts/los.py rebuild`.
+# Do not edit by hand; `validate` fails if it drifts from its sources.
+schema_version: 1
+program: fullstack-ai-engineer
+as_of: null
+competencies:
+  sql-querying:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  relational-schema-design:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  http-api-design:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  backend-testing:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  indexing-query-plans:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  transactions-concurrency:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  schema-migrations:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  authn-authz:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  app-security-baseline:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  api-robustness:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  architecture-fundamentals:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  containers-config:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  ci-cd:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  cloud-deployment:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  observability:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  performance-load-testing:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  caching:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  resilience-patterns:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  slo-alerting:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  async-processing:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  realtime-delivery:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  mobile-backend-concerns:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  product-analytics:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  data-store-selection:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  distributed-data:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  system-design-interview:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  senior-frontend-depth:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  client-system-design:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  coding-interview:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  practical-coding:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  behavioral-interview:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  llm-integration:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  ai-evaluation:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  retrieval-rag:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  agents-tool-use:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  llm-app-security:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
+  ai-production-quality:
+    score: 0.0
+    evidence_count: 0
+    status: unseen
+    last_assessed: null
