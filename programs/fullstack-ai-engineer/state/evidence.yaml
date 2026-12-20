@@ -1,0 +1,563 @@
+# DERIVED STATE - rebuilt from logs/lessons by `python3 scripts/los.py rebuild`.
+# Do not edit by hand; `validate` fails if it drifts from its sources.
+schema_version: 1
+program: fullstack-ai-engineer
+as_of: null
+competencies:
+  sql-querying:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  relational-schema-design:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  http-api-design:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  backend-testing:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  indexing-query-plans:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  transactions-concurrency:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  schema-migrations:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  authn-authz:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  app-security-baseline:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  api-robustness:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  architecture-fundamentals:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  containers-config:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  ci-cd:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  cloud-deployment:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  observability:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  performance-load-testing:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  caching:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  resilience-patterns:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  slo-alerting:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  async-processing:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  realtime-delivery:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  mobile-backend-concerns:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  product-analytics:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  data-store-selection:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  distributed-data:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  system-design-interview:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  senior-frontend-depth:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  client-system-design:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  coding-interview:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  practical-coding:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  behavioral-interview:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  llm-integration:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  ai-evaluation:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  retrieval-rag:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  agents-tool-use:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  llm-app-security:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+  ai-production-quality:
+    level: unseen
+    exposure: false
+    valid: 0
+    unverified: 0
+    assisted: 0
+    task_types: []
+    retained: false
+    transfer: false
+    last_independent: null
+    mastered_blockers:
+      - needs 2 valid independent assessments (has 0)
+      - needs passes on 2 different assessment types (has 0)
+      - needs a pass on a medium or hard task (easy tasks alone are not enough)
+      - needs a passing delayed review at least 3 days after the first valid pass
+reviews: {}
+misconceptions: {}

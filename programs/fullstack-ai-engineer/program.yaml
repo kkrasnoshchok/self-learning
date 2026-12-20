@@ -1,0 +1,405 @@
+# Competencies come from the approved curriculum (`curriculum activate`); see design/.
+schema_version: 1
+id: fullstack-ai-engineer
+title: Fullstack AI Engineer
+goal: "Grow from a strong React / React Native / Next.js frontend engineer (5 years) into a universal senior full-stack engineer who understands and can build web and mobile products end to end (architecture, backend, databases, reliability, scaling, observability, analytics), then add an applied-AI layer, so that I can pass mid/senior full-stack interviews, later applied AI / AI product / FDE AI engineer interviews, and ultimately build my own (possibly AI-first) product solo."
+created: 2026-11-14
+status: active
+competencies:
+  - id: sql-querying
+    title: Hand-written SQL querying
+    description: "Writes correct SQL by hand: joins, aggregates with GROUP BY and HAVING, subqueries and CTEs, window functions and date filters."
+    prerequisites: []
+    tags:
+      - core
+  - id: relational-schema-design
+    title: Relational schema design
+    description: "Designs relational schemas with keys, constraints and foreign keys that keep data valid, and chooses deliberately when to normalize or denormalize."
+    prerequisites:
+      - sql-querying
+    tags:
+      - core
+  - id: http-api-design
+    title: HTTP and resource-oriented API design
+    description: "Designs HTTP APIs for web and mobile clients with correct method and status semantics, resource modelling and a machine-readable error contract."
+    prerequisites: []
+    tags:
+      - core
+  - id: backend-testing
+    title: Backend testing strategy
+    description: "Applies a test pyramid to backend services: unit tests, integration tests against real dependencies, and consumer-driven contract tests between clients and services."
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: indexing-query-plans
+    title: Indexing and query plans
+    description: "Explains how B-tree and other indexes work, designs indexes for real query patterns, and reads EXPLAIN output to diagnose slow queries."
+    prerequisites:
+      - sql-querying
+      - relational-schema-design
+    tags:
+      - core
+  - id: transactions-concurrency
+    title: "Transactions, isolation and locking"
+    description: "Uses transactions, isolation levels and locking (row locks, atomic updates, optimistic concurrency) to keep data correct under concurrent access."
+    prerequisites:
+      - sql-querying
+    tags:
+      - core
+  - id: schema-migrations
+    title: Schema migrations in production
+    description: Evolves a live database schema with versioned migrations while avoiding locks that block traffic.
+    prerequisites:
+      - relational-schema-design
+      - transactions-concurrency
+    tags:
+      - important
+  - id: authn-authz
+    title: Authentication and authorization
+    description: Implements authentication and server-side authorization for web and mobile clients following OWASP and OAuth 2.0 security best practice.
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: app-security-baseline
+    title: Application security baseline
+    description: "Protects a product against the OWASP Top 10, manages secrets and dependencies, and meets basic personal-data obligations such as GDPR."
+    prerequisites:
+      - authn-authz
+    tags:
+      - core
+  - id: api-robustness
+    title: "API evolution, pagination and idempotency"
+    description: "Keeps APIs safe to retry, paginate and evolve: idempotency keys, cursor pagination and backward-compatible change, aware that versioning mechanics are disputed."
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: architecture-fundamentals
+    title: Service architecture fundamentals
+    description: "Designs stateless, twelve-factor services and chooses between a modular monolith and services by explicit trade-offs."
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: containers-config
+    title: Containers and configuration
+    description: Packages services as container images with config and secrets supplied by the environment.
+    prerequisites:
+      - architecture-fundamentals
+    tags:
+      - core
+  - id: ci-cd
+    title: CI/CD pipelines
+    description: "Builds pipelines that test, build and deploy automatically, authenticating to the cloud without long-lived secrets."
+    prerequisites:
+      - containers-config
+      - backend-testing
+    tags:
+      - core
+  - id: cloud-deployment
+    title: Deploying on a managed cloud platform
+    description: "Deploys and operates containerised services on AWS or GCP managed platforms with a managed database, networking, domains and cost awareness."
+    prerequisites:
+      - containers-config
+    tags:
+      - core
+  - id: observability
+    title: "Logs, metrics and traces"
+    description: "Instruments services with structured logs, metrics and distributed traces using vendor-neutral OpenTelemetry concepts, and uses them to diagnose problems."
+    prerequisites:
+      - architecture-fundamentals
+    tags:
+      - core
+  - id: performance-load-testing
+    title: Performance targets and load testing
+    description: "Sets numeric performance targets as percentiles and verifies them with the right type of load test, enforced in CI."
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: caching
+    title: Caching and invalidation
+    description: "Applies caching patterns at the right layer and keeps caches correct with invalidation, TTLs and stampede protection."
+    prerequisites:
+      - architecture-fundamentals
+      - sql-querying
+    tags:
+      - core
+  - id: resilience-patterns
+    title: Resilience under failure and overload
+    description: "Keeps services up under failure and overload with timeouts, retries with backoff and jitter, rate limiting, load shedding and sensible load balancing."
+    prerequisites:
+      - architecture-fundamentals
+      - api-robustness
+    tags:
+      - core
+  - id: slo-alerting
+    title: SLOs and alerting
+    description: Defines SLIs and SLOs with error budgets and alerts on symptoms with burn-rate alerts rather than causes.
+    prerequisites:
+      - observability
+      - performance-load-testing
+    tags:
+      - important
+  - id: async-processing
+    title: Queues and background workers
+    description: "Moves slow or unreliable work to queues and workers with retries, idempotent handlers, dead-letter handling and backlog monitoring."
+    prerequisites:
+      - architecture-fundamentals
+      - api-robustness
+    tags:
+      - core
+  - id: realtime-delivery
+    title: Real-time delivery to clients
+    description: "Chooses between polling, server-sent events and WebSockets for server-to-client updates and implements one with reconnection and authentication."
+    prerequisites:
+      - http-api-design
+    tags:
+      - important
+  - id: mobile-backend-concerns
+    title: Mobile backend concerns
+    description: "Designs backends for mobile clients: offline-first sync, conflict handling, push notifications and API compatibility with old app versions."
+    prerequisites:
+      - api-robustness
+      - architecture-fundamentals
+    tags:
+      - important
+  - id: product-analytics
+    title: Product analytics and event design
+    description: "Designs a tracking plan from business goals with consistent event naming and properties, and uses it to measure product outcomes."
+    prerequisites: []
+    tags:
+      - important
+  - id: data-store-selection
+    title: Choosing data stores
+    description: "Chooses between relational, key-value, document, search, vector and object stores by data shape, access pattern and consistency needs."
+    prerequisites:
+      - relational-schema-design
+    tags:
+      - important
+  - id: distributed-data
+    title: "Replication, partitioning and consistency"
+    description: "Reasons about replication, partitioning and consistency models, and handles cross-service consistency without distributed transactions."
+    prerequisites:
+      - transactions-concurrency
+      - architecture-fundamentals
+      - data-store-selection
+    tags:
+      - important
+  - id: system-design-interview
+    title: Backend system design interviews
+    description: "Runs a system design interview end to end with a repeatable method: requirements, entities and API, high-level design, deep dives and trade-offs, at senior depth."
+    prerequisites:
+      - caching
+      - async-processing
+      - resilience-patterns
+      - distributed-data
+      - indexing-query-plans
+    tags:
+      - core
+  - id: senior-frontend-depth
+    title: Senior frontend and React Native depth
+    description: "Diagnoses and fixes web and React Native performance with profiling tools and field metrics, structures state and effects soundly, and meets accessibility standards."
+    prerequisites: []
+    tags:
+      - important
+  - id: client-system-design
+    title: Frontend and mobile system design
+    description: "Designs client applications in system design rounds: architecture, data model, API with the server, and optimisations for web and mobile."
+    prerequisites:
+      - architecture-fundamentals
+      - mobile-backend-concerns
+      - senior-frontend-depth
+    tags:
+      - important
+  - id: coding-interview
+    title: Algorithmic coding interviews
+    description: "Solves data-structure and algorithm problems under time pressure using common patterns and a clarify, brute-force, optimise, code, test routine."
+    prerequisites: []
+    tags:
+      - core
+  - id: practical-coding
+    title: Practical coding in unfamiliar codebases
+    description: "Debugs, extends and optimises an unfamiliar multi-file codebase under time pressure, including AI-assisted formats where allowed."
+    prerequisites:
+      - backend-testing
+    tags:
+      - important
+  - id: behavioral-interview
+    title: Behavioral interviews
+    description: "Answers behavioral questions with structured STAR stories that show ownership, ambiguity handling, conflict and impact at senior scope."
+    prerequisites: []
+    tags:
+      - core
+  - id: llm-integration
+    title: LLM API integration
+    description: "Integrates LLMs into products: messages, tokens, streaming, prompting, structured output with schema validation, error handling, and cost and latency control."
+    prerequisites:
+      - http-api-design
+    tags:
+      - core
+  - id: ai-evaluation
+    title: Evaluating LLM features
+    description: "Measures LLM feature quality with success criteria, error analysis, test sets, code and LLM-judge graders calibrated against humans, and regression evals in CI."
+    prerequisites:
+      - llm-integration
+    tags:
+      - core
+  - id: retrieval-rag
+    title: Retrieval and RAG
+    description: "Builds retrieval-augmented generation with embeddings and vector search, and explains when retrieval beats putting everything in the prompt."
+    prerequisites:
+      - llm-integration
+      - sql-querying
+      - ai-evaluation
+    tags:
+      - core
+  - id: agents-tool-use
+    title: Tool use and agents
+    description: "Builds LLM workflows and agents with tool calling, choosing the simplest pattern that works and bounding cost and risk."
+    prerequisites:
+      - llm-integration
+      - ai-evaluation
+    tags:
+      - important
+  - id: llm-app-security
+    title: LLM application security
+    description: "Protects LLM features against prompt injection, data leakage, improper output handling and excessive agency."
+    prerequisites:
+      - llm-integration
+      - app-security-baseline
+    tags:
+      - important
+  - id: ai-production-quality
+    title: AI features in production
+    description: "Measures an AI feature end to end in production: online quality signals, LLM traces, latency including time to first token, cost per request, and frontend metrics."
+    prerequisites:
+      - ai-evaluation
+      - observability
+      - performance-load-testing
+    tags:
+      - important
+mastery_policy:
+  ewma_alpha: 0.5
+  proficient_threshold: 0.7
+  mastered_threshold: 0.9
+  min_evidence: 2
+lesson_policy:
+  target_minutes: 45
+  history_lessons_in_context: 1
+  review_after_days: 14
+evidence_policy:
+  mode: strict
+  min_task_types: 2
+  min_retention_days: 3
+  require_transfer: false
+review_policy:
+  intervals:
+    - 1
+    - 3
+    - 7
+    - 14
+    - 30
+  max_per_day: 5
+  minutes_per_item: 5
+spec:
+  goal:
+    statement: "Grow from a strong React / React Native / Next.js frontend engineer (5 years) into a universal senior full-stack engineer who understands and can build web and mobile products end to end (architecture, backend, databases, reliability, scaling, observability, analytics), then add an applied-AI layer, so that I can pass mid/senior full-stack interviews, later applied AI / AI product / FDE AI engineer interviews, and ultimately build my own (possibly AI-first) product solo."
+    competency_outcomes:
+      - Design and build backend services and APIs for web and mobile clients
+      - "Model data and work with databases in depth (schema design, queries, indexing, transactions, consistency)"
+      - Design system architecture for web and mobile products and reason about trade-offs
+      - "Scale products and keep them reliable (caching, queues, load, failure handling)"
+      - "Instrument products with logging, monitoring, tracing and product analytics"
+      - "Deploy and operate products in production (infrastructure, CI/CD, environments)"
+      - "Integrate an AI layer into products (LLM features, retrieval, agents, evaluation)"
+      - Pass senior-level full-stack and system design interviews
+    practical_outcomes:
+      - "Portfolio projects built during the program, drawing on the learner's own product ideas"
+      - "At least one end-to-end product the learner can build alone, optionally AI-first"
+    motivation: "Job switch and career growth: move from frontend into senior full-stack and later applied AI / AI product / FDE roles, and gain the ability to build my own product."
+    applications:
+      - "Applying first for senior full-stack, tech lead, team lead and CTO roles that need end-to-end engineering expertise"
+      - "Applying later for applied AI engineer, AI product engineer and FDE AI engineer roles"
+      - Building my own product (possibly AI-first) end to end
+    success_criteria:
+      - "Pass all stages of a senior engineer interview loop (coding, system design, behavioral) for a full-stack role, later for an applied AI role"
+      - "Deploy 5 portfolio projects, each with a backend, database, logging/metrics, CI/CD and a load test with a stated numeric target (e.g. p95 latency under X ms at Y rps)"
+      - "Ship at least one AI project where quality is measured end to end: LLM evals plus measured frontend and backend metrics, not judged by eye"
+  profile:
+    prior_experience:
+      - "5 years of web and mobile frontend: React, React Native, Next.js (strong)"
+      - "Backend: Next.js API routes, Node, Express, NestJS"
+      - "Databases: Postgres via Prisma ORM, also Nexus; Firebase and Supabase lightly; hand-written SQL rarely"
+      - "Docker and CI/CD: basic understanding, has set up CI/CD before"
+      - "Cloud (AWS/GCP): none"
+      - "AI: has called LLM APIs and built chat features; no RAG, no agents"
+    knowledge_gaps:
+      - "Holistic, end-to-end system understanding"
+      - Backend depth
+      - Senior-level depth in mobile and frontend
+      - Hand-written SQL and database internals
+      - Cloud infrastructure (AWS/GCP)
+      - "Applied AI: RAG, agents, evaluation"
+    diagnostics:
+      - prompt: "SQL: top-5 users by order total in the last 30 days (join + aggregate + date filter)"
+        outcome: "Could not write it; no JOIN, GROUP BY or SUM. Self-reported: rarely writes SQL by hand"
+        assisted: false
+      - prompt: "Indexes: why an index speeds up WHERE email = ? on 10M rows and what it costs"
+        outcome: Did not know what an index is
+        assisted: false
+      - prompt: "Transactions: two concurrent debits on one balance"
+        outcome: "Partial: named the lost-update problem and isolation levels; did not mention row locks (SELECT FOR UPDATE), atomic UPDATE or optimistic locking"
+        assisted: false
+      - prompt: "Caching: stale user profile in Redis after a name change"
+        outcome: Did not know cache invalidation strategies
+        assisted: false
+      - prompt: "Async work: email + 5s avatar generation after sign-up"
+        outcome: "Answered from the client side (loading state, polling); no background job queue or worker concept on the backend"
+        assisted: false
+      - prompt: "Scaling: 3 instances behind a load balancer; in-memory sessions"
+        outcome: "Knew horizontal scaling in principle; did not identify statelessness or the shared-session problem"
+        assisted: false
+      - prompt: "Observability: logs vs metrics vs traces for intermittent slowness"
+        outcome: "Partial: good instinct to clarify the symptom; reasonable on metrics; confused traces with error logs"
+        assisted: false
+      - prompt: React Native list of 2000 items lags on scroll
+        outcome: "Solid: virtualization, memoization, heavy item render, heavy scroll handlers causing re-renders; did not name profiling tools"
+        assisted: false
+      - prompt: "RAG: what it is and why not put everything in the prompt"
+        outcome: "Partial: correct expansion and retrieval + LLM idea; did not cite context-window limits, cost or latency"
+        assisted: false
+      - prompt: "Evals: how to tell a new prompt version is better"
+        outcome: "Correct core idea: a golden dataset to measure against; no detail on metrics or graders"
+        assisted: false
+  constraints:
+    hours_per_week: 2.5
+    depth: deep
+    pace: intensive
+    deadline: none
+    preferred_methods:
+      - "Learn by building portfolio projects, using the learner's own product ideas, with theory alongside"
+    other:
+      - "hours_per_week counts lessons only (3 x 45 min); portfolio project work comes on top"
+      - "Depth goal: strong professional level, including database internals and distributed systems"
+  assumptions:
+    - "This program replaces the existing ai-product-engineer draft program; the learner wants nothing done with that program for now"
+    - "Full-stack competencies come first; the AI layer builds on them later in the program"
+    - "Voice-transcribed answers were read as: Docker and CI/CD basic, AWS/GCP none"
+  open_questions:
+    - id: deadline
+      text: Target dates for applying to senior full-stack / lead roles and later to AI roles. Learner wants to compute them once the curriculum exists.
+      blocking: false
+    - id: project-hours
+      text: Weekly hours for portfolio project work on top of lessons (needed to estimate timelines under the intensive pace).
+      blocking: false
+  approval:
+    revision: 4
+    date: 2026-11-29
+    statement: "Да, утверждаю"
+curriculum:
+  revision: 2
+  activated: 2026-12-02
+  snapshot: design/curriculum/versions/r002.yaml
