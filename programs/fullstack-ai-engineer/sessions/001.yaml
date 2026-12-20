@@ -4,7 +4,7 @@ program: fullstack-ai-engineer
 lesson: 1
 status: active
 created: "2026-12-02T20:17:35Z"
-updated: "2026-12-02T22:08:22Z"
+updated: "2026-12-19T17:24:33Z"
 curriculum:
   mode: pinned
   revision: 2
@@ -36,6 +36,14 @@ history:
     from: planned
     to: active
     note: started
+  - ts: "2026-12-10T13:56:27Z"
+    from: active
+    to: active
+    note: takeover by a new conversation
+  - ts: "2026-12-19T17:24:33Z"
+    from: active
+    to: active
+    note: takeover by a new conversation
 started: "2026-12-02T20:17:35Z"
 notes:
   attempts:
