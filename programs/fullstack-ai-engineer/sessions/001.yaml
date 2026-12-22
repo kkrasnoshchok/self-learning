@@ -4,7 +4,7 @@ program: fullstack-ai-engineer
 lesson: 1
 status: active
 created: "2026-12-02T20:17:35Z"
-updated: "2026-12-19T17:24:33Z"
+updated: "2026-12-22T09:39:45Z"
 curriculum:
   mode: pinned
   revision: 2
@@ -44,6 +44,14 @@ history:
     from: active
     to: active
     note: takeover by a new conversation
+  - ts: "2026-12-20T18:03:20Z"
+    from: active
+    to: active
+    note: takeover by a new conversation
+  - ts: "2026-12-22T09:39:45Z"
+    from: active
+    to: active
+    note: takeover by a new conversation
 started: "2026-12-02T20:17:35Z"
 notes:
   attempts:
@@ -51,3 +59,5 @@ notes:
       task: Initial query for users and total order amounts
       assistance: none
       result: partial
+provider:
+  name: codex

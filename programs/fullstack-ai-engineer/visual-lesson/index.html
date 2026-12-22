@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL: пользователи и заказы — Learning OS</title>
+<style>
+:root{color-scheme:light;--ink:#172a2a;--muted:#607371;--green:#316e5e;--line:#dce7df}*{box-sizing:border-box}body{margin:0;background:#f2f6f1;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:40px 24px 80px}.eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin:.4em 0}h2{font-size:1.2rem;margin:0 0 .6em}.intro{color:var(--muted);max-width:65ch}.pill{display:inline-block;background:#e1eee4;color:#285d4f;border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:650}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px;box-shadow:0 8px 26px #1e493808}.tables{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px}.tabletitle{padding:10px 14px;background:#edf5ef;font-family:monospace;font-weight:bold}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:9px 14px;border-top:1px solid var(--line);white-space:nowrap}th{font-size:.8rem;color:var(--muted)}code{background:#edf5ef;border-radius:4px;padding:1px 5px}textarea{width:100%;min-height:160px;padding:14px;border:1px solid #aebfb4;border-radius:10px;font:15px/1.5 ui-monospace,monospace;resize:vertical}textarea:focus{outline:3px solid #b7dbc6;border-color:var(--green)}button{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 18px;font:inherit;font-weight:650;cursor:pointer}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.small{color:var(--muted);font-size:.9rem}.notice{border-left:3px solid #83b69a;padding-left:14px}.steps{display:flex;gap:8px;flex-wrap:wrap}.step{background:#f1f5f2;border-radius:8px;padding:5px 10px;font-size:.85rem}.active{background:#dcefe1;color:#285d4f;font-weight:700}@media(max-width:620px){main{padding:28px 16px 55px}.tables{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Learning OS / Fullstack AI Engineer</div>
+<h1>Пользователи<br>и их заказы</h1>
+<p class="intro">Урок 01 · SQL: соединения и агрегирование. Разберёмся, как получить информацию из нескольких таблиц и посчитать итог по каждому пользователю.</p>
+<span class="pill">≈ 45 минут · урок в процессе</span>
+<section class="card" aria-label="Этапы урока"><div class="steps"><span class="step active">01 · Вспомнить</span><span class="step">02 · Разобрать</span><span class="step">03 · Попрактиковаться</span><span class="step">04 · Проверить себя</span></div></section>
+<section class="card"><div class="eyebrow">Данные для примера</div><h2>Две связанные таблицы</h2><p class="small">В <code>orders.user_id</code> хранится идентификатор пользователя из <code>users.id</code>.</p><div class="tables">
+<div class="tablebox"><div class="tabletitle">users</div><table><thead><tr><th>id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>Аня</td></tr><tr><td>2</td><td>Борис</td></tr><tr><td>3</td><td>Вера</td></tr></tbody></table></div>
+<div class="tablebox"><div class="tabletitle">orders</div><table><thead><tr><th>id</th><th>user_id</th><th>amount</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>100</td></tr><tr><td>102</td><td>1</td><td>50</td></tr><tr><td>103</td><td>2</td><td>70</td></tr></tbody></table></div>
+</div></section>
+<section class="card"><div class="eyebrow">Первый вопрос · без подсказки</div><h2>Что получится после соединения?</h2><p>Представь, что мы соединяем <code>users</code> и <code>orders</code> через <code>INNER JOIN</code> по <code>users.id = orders.user_id</code>. Сколько строк получится и какие пары «имя — сумма заказа» они будут содержать?</p><label for="answer"><strong>Твой ответ</strong></label><p class="small">Можно ответить словами — SQL писать пока не нужно.</p><textarea id="answer" placeholder="Например: получится ... строк, потому что ..."></textarea><div class="actions"><button id="copy" type="button">Скопировать ответ</button><span id="status" class="small" role="status" aria-live="polite">Черновик сохраняется в этом браузере.</span></div></section>
+<p class="small notice">Это первый макет: он не отправляет ответ наставнику и не меняет прогресс программы. Скопируй ответ и пришли его в этот чат — продолжим урок вместе.</p>
+</main><script>
+const answer = document.getElementById('answer');
+const status = document.getElementById('status');
+const key = 'learning-os-fullstack-lesson-001-join-draft';
+try { answer.value = localStorage.getItem(key) || ''; } catch { status.textContent = 'Не удалось прочитать черновик в этом браузере.'; }
+answer.addEventListener('input', () => { try { localStorage.setItem(key, answer.value); status.textContent = 'Черновик сохранён в этом браузере.'; } catch { status.textContent = 'Не удалось сохранить черновик. Скопируй ответ вручную.'; } });
+document.getElementById('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(answer.value); status.textContent = 'Ответ скопирован. Отправь его в чат.'; } catch { answer.select(); status.textContent = 'Выделенный ответ можно скопировать вручную.'; } });
+</script></body></html>

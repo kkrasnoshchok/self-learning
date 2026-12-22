@@ -1,8 +1,0 @@
-# DERIVED STATE - rebuilt from logs/lessons by `python3 scripts/los.py rebuild`.
-# Do not edit by hand; `validate` fails if it drifts from its sources.
-schema_version: 1
-program: ai-product-engineer
-as_of: 2026-11-14
-lessons_completed: 2
-last_lesson_file: 003-locking-and-constraints-constraint-guard.md
-next_focus: []
