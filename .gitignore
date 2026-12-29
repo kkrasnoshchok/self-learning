@@ -8,3 +8,7 @@ __pycache__/
 # per-program advisory write lock (Phase 6)
 programs/*/.los.lock
 tests/fixtures/root/programs/*/.los.lock
+
+# Company-internal learning program: keep local, never push
+programs/vox-backend/
+onboarding/vox-backend/
